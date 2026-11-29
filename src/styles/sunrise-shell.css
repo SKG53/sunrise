@@ -1149,3 +1149,13 @@ main { flex: 1; width: 100%; }
   .announcement-bar-mega .announcement-bar-mega-end { display: block; }
   .announcement-bar-mega .announcement-bar-mega-end { font-size: 0.85em; opacity: 0.85; margin-top: 1px; }
 }
+
+/* Nov 29: phones, Mega Sale rotation. The bar is as tall as the three-line
+   Mega slide, so the free-shipping slide stacks into two larger lines to fill
+   it, and the bar's padding is trimmed a little. Desktop unchanged. */
+@media (max-width: 768px) {
+  .announcement-bar:has(.announcement-bar-mega) { padding-block: 12px; }
+  .announcement-bar-ship { display: block; }
+  .announcement-bar-ship-top { display: block; font-size: 17px; font-weight: 800; letter-spacing: 0.1em; line-height: 1.2; }
+  .announcement-bar-ship-rest { display: block; margin-top: 3px; font-size: 13px; letter-spacing: 0.08em; line-height: 1.35; }
+}

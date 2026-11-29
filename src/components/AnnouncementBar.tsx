@@ -35,6 +35,21 @@ const FREE_SHIPPING: Banner = {
   ),
 };
 
+// Mega Sale rotation (Nov 29): same words, but on phones it stacks as
+// "FREE SHIPPING" / "ON ALL ORDERS $75+" so it fills the taller bar the
+// three-line Mega slide needs instead of one thin line in a big gold field.
+const FREE_SHIPPING_MEGA: Banner = {
+  sale: false,
+  node: (
+    <span className="announcement-bar-ship">
+      <span className="announcement-bar-ship-top">Free shipping</span>{" "}
+      <span className="announcement-bar-ship-rest">
+        on all orders <span className="announcement-bar-emph">$75+</span>
+      </span>
+    </span>
+  ),
+};
+
 // Scatter points + colors for the mini fireworks. Colors cycle the tier
 // palette + gold/cream so the bursts read against the deep-purple field.
 const FW_SPOTS = [
@@ -94,7 +109,7 @@ export function AnnouncementBar() {
             </span>
           ),
         },
-        FREE_SHIPPING,
+        FREE_SHIPPING_MEGA,
       ]
     : sale
     ? [

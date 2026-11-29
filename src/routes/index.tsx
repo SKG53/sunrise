@@ -351,7 +351,7 @@ function HomePage() {
             above the federal-rules countdown (founder, Nov 27) */}
         {sale && <MegaSaleBlock />}
         {/* 02b · ORDER COUNTDOWN + federal line (replaces FederalDateNotice, Nov 23; no automatic end) */}
-        <OrderCountdown />
+        <OrderCountdown className={MEGA_SALE_ENABLED ? "is-mega" : ""} />
         {/* 30% OFF block (ribbon + potency lockups): hidden while the Mega Sale
             is on (founder, Nov 27); back when MEGA_SALE_ENABLED = false. */}
         {sale ? (

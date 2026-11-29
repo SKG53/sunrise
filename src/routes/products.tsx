@@ -513,7 +513,7 @@ function ProductsPage() {
         {saleNow && <MegaSaleBlock className="is-products" />}
 
         {/* ── ORDER COUNTDOWN to ORDER_DEADLINE (no automatic end; remove by hand) ── */}
-        <OrderCountdown className="is-products" ctaHref="#lineup" />
+        <OrderCountdown className={MEGA_SALE_ENABLED ? "is-products is-mega" : "is-products"} ctaHref="#lineup" />
 
         {/* ── SALE (lib/sale.ts): same sale block as home section 02. Hidden
              while the Mega Sale is on (founder, Nov 27). ── */}

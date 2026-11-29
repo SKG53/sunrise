@@ -133,3 +133,19 @@
   .order-cd-compact-eyebrow { flex-basis: 100%; }
   .order-cd-compact-eyebrow + .order-cd-compact-sep { display: none; }
 }
+
+/* Nov 29: while the Mega Sale is on, the 30% block no longer follows this
+   section, so the "Shop the sale" button gets more room above and below. */
+.order-cd.is-mega.is-products { padding-bottom: calc(var(--base) * 0.85); } /* = the button's top gap */
+.order-cd.is-mega .order-cd-cta { margin-top: calc(var(--base) * 0.85); }
+/* Home, desktop: the next section's own top padding made the gap below the
+   button bigger than the gap above; match it to the button's top gap. */
+@media (min-width: 769px) {
+  .order-cd.is-mega:not(.is-products) { padding-bottom: 0; }
+  .order-cd.is-mega:not(.is-products) + .s03-product-intro { padding-top: calc(var(--base) * 0.85); }
+}
+@media (max-width: 768px) {
+  .order-cd.is-mega,
+  .order-cd.is-mega.is-products { padding-bottom: 28px; } /* = the button's top gap */
+  .order-cd.is-mega .order-cd-cta { margin-top: 28px; }
+}
