@@ -156,3 +156,13 @@
 @media (max-width: 380px) {
   .mega-block .mega-block-pill { font-size: 10px; letter-spacing: 0.06em; }
 }
+
+/* Nov 29: the two big lines and BLACK FRIDAY also cap at the panel's own
+   width (container units) so they never spill out on narrow phones. */
+.mega-block { container-type: inline-size; }
+.mega-block-title { font-size: min(calc(var(--base) * 1.15), 11.4cqi); }
+.mega-block-big { font-size: min(calc(var(--base) * 1.45), 12.3cqi); }
+@media (max-width: 720px) {
+  .mega-block-title { font-size: min(clamp(24px, 7.6vw, 34px), 11.4cqi); }
+  .mega-block-big { font-size: min(clamp(26px, 8.6vw, 40px), 12.3cqi); }
+}
