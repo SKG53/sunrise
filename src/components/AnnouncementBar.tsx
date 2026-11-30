@@ -17,6 +17,12 @@
 // desktop; three short lines on phones, never shrunk below the sale slide's
 // size.
 //
+// CYBER WEEK EXTENDED SALE (Nov 30, founder): same flag, renamed. The sale
+// slide reads "CYBER WEEK EXTENDED SALE · 30% OFF + FREE 4-PACKS WITH EVERY
+// $100 · OUR BEST PRICES EVER" (no end date) on the night panel (navy
+// #21285A → near-black #1A1A1A, class is-mega). Fireworks is exported so the
+// Mega block and the cart can fire the same one-shot bursts.
+//
 // Each slide links to /products. Reduced-motion: rotation still runs so both
 // messages are seen, but the slide becomes a plain fade and fireworks are
 // suppressed. Styling lives in sunrise-shell.css under ANNOUNCEMENT BAR.
@@ -64,17 +70,28 @@ const FW_COLORS = ["var(--tier-5)", "var(--tier-10)", "var(--tier-30)", "var(--g
 /** How long each slide stays up, by index: 0 = sale, 1 = free shipping. */
 const DWELL_MS = [5000, 3500];
 
-function Fireworks() {
+/** One-shot burst of mini fireworks (plays once per mount; remount with a new
+ *  key to replay). The bar uses it as-is; the Mega block and the cart pass
+ *  their own spots/colors and the shared `fw-layer` class. */
+export function Fireworks({
+  spots = FW_SPOTS,
+  colors = FW_COLORS,
+  className = "announcement-bar-fw",
+}: {
+  spots?: ReadonlyArray<{ left: string; top: string }>;
+  colors?: readonly string[];
+  className?: string;
+} = {}) {
   return (
-    <div className="announcement-bar-fw" aria-hidden="true">
-      {FW_SPOTS.map((s, i) => (
+    <div className={className} aria-hidden="true">
+      {spots.map((s, i) => (
         <span
           key={i}
           className="ann-burst"
           style={{
             left: s.left,
             top: s.top,
-            color: FW_COLORS[i % FW_COLORS.length],
+            color: colors[i % colors.length],
             animationDelay: `${i * 0.09}s`,
           }}
         >
@@ -99,13 +116,13 @@ export function AnnouncementBar() {
           sale: true,
           node: (
             <span className="announcement-bar-mega">
-              <span className="announcement-bar-name">BLACK FRIDAY MEGA SALE</span>
+              <span className="announcement-bar-name">CYBER WEEK EXTENDED SALE</span>
               <span className="announcement-bar-sep"> · </span>
               <span className="announcement-bar-mega-deal">
                 <span className="announcement-bar-emph">30% OFF</span> + <span className="announcement-bar-emph">FREE 4-PACKS</span> WITH EVERY $100
               </span>
               <span className="announcement-bar-sep"> · </span>
-              <span className="announcement-bar-mega-end">Ends Monday 11:59 PM CT</span>
+              <span className="announcement-bar-mega-end">OUR BEST PRICES EVER</span>
             </span>
           ),
         },
@@ -170,7 +187,11 @@ export function AnnouncementBar() {
 
   const cur = banners[idx] ?? banners[0];
   return (
-    <div className={"announcement-bar" + (cur.sale ? " is-sale" : "")} role="region" aria-label="Announcements">
+    <div
+      className={"announcement-bar" + (cur.sale ? " is-sale" : "") + (cur.sale && MEGA_SALE_ENABLED ? " is-mega" : "")}
+      role="region"
+      aria-label="Announcements"
+    >
       {cur.sale && !reduce && <Fireworks key={burst} />}
       <div className="announcement-bar-track">
         {banners.map((b, i) => (

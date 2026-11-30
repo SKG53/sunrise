@@ -786,3 +786,8 @@
     text-underline-offset: 3px;
   }
 }
+
+/* Cyber Week (Nov 30): one-shot fireworks over the gift bar when a free
+   4-pack is added; the bar is the positioning box. */
+.cart-gift-meter { position: relative; }
+.cart-gift-fw { --fw-fly: 26px; --fw-len: 10px; }

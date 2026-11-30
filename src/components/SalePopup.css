@@ -104,7 +104,8 @@
 }
 .sale-pop-mega { margin: 0 0 16px; display: flex; flex-direction: column; align-items: center; line-height: 1; font-family: 'Montserrat', sans-serif; }
 .sale-pop-mega .sale-pop-kicker { margin: 0; white-space: nowrap; font-size: 26px; font-size: min(34px, 11cqi); }
-.sale-pop-mega-name { margin-top: 6px; font-size: 17px; font-size: min(20px, 10.5cqi); font-weight: 800; letter-spacing: 0.22em; padding-left: 0.22em; color: var(--gold); white-space: nowrap; }
+/* Nov 30: EXTENDED SALE (13 letters, ≈12.4em with tracking) caps at 7.8cqi. */
+.sale-pop-mega-name { margin-top: 6px; font-size: 17px; font-size: min(20px, 7.8cqi); font-weight: 800; letter-spacing: 0.22em; padding-left: 0.22em; color: var(--gold); white-space: nowrap; }
 .sale-pop-mega-big {
   margin-top: 14px;
   font-size: 30px;
@@ -120,7 +121,7 @@
 .sale-pop-mega-every { margin-top: 10px; font-size: 13px; font-size: min(15px, 8cqi); font-weight: 800; letter-spacing: 0.16em; padding-left: 0.16em; color: var(--near-black); white-space: nowrap; }
 @media (max-width: 520px) {
   .sale-pop-mega .sale-pop-kicker { font-size: min(28px, 11cqi); }
-  .sale-pop-mega-name { font-size: min(17px, 10.5cqi); }
+  .sale-pop-mega-name { font-size: min(17px, 7.8cqi); }
   .sale-pop-mega-big { font-size: min(36px, 12.4cqi); }
   .sale-pop-mega-every { font-size: min(13px, 8cqi); }
 }

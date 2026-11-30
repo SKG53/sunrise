@@ -166,3 +166,28 @@
   .mega-block-title { font-size: min(clamp(24px, 7.6vw, 34px), 11.4cqi); }
   .mega-block-big { font-size: min(clamp(26px, 8.6vw, 40px), 12.3cqi); }
 }
+
+/* ── CYBER WEEK EXTENDED SALE (Nov 30, founder) ───────────────────────────
+   Night panel: navy #21285A (the Blueberry flavor color) → near-black
+   #1A1A1A, thin gold edge + soft gold glow. Cream text (13.3:1 on the navy),
+   gold kicker (4.9:1) with a glow; FREE 4-PACKS stays the biggest line (same
+   size as 30% OFF +) and gets a light gold glow. Green / red never as text
+   here (1.8:1 / 2.5:1). EXTENDED SALE is 13 letters with 0.22em tracking ≈
+   12.4em wide, so it's capped at 7.8% of the panel width (fits at 320px). */
+.mega-block {
+  position: relative;
+  background: linear-gradient(160deg, #21285A 0%, #1A1A1A 100%);
+  border: 1px solid rgba(196, 146, 42, 0.45);
+  box-shadow: 0 0 28px rgba(196, 146, 42, 0.22), 0 10px 30px rgba(26, 26, 26, 0.18);
+}
+.mega-block-kicker {
+  color: var(--gold);
+  text-shadow: 0 0 14px rgba(196, 146, 42, 0.55);
+  font-size: min(calc(var(--base) * 0.66), 7.8cqi);
+}
+.mega-block-big-line:last-child { text-shadow: 0 0 18px rgba(196, 146, 42, 0.45); }
+.mega-block-fw { --fw-fly: 64px; --fw-len: 18px; }
+@media (max-width: 720px) {
+  .mega-block-kicker { font-size: min(21px, 7.8cqi); }
+  .mega-block-fw { --fw-fly: 44px; --fw-len: 14px; }
+}

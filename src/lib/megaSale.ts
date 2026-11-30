@@ -136,11 +136,13 @@ export const stepLabel = (n: number) => `$${(n * MEGA_STEP_CENTS) / 100}`;
 
 // Copy (founder brief, Nov 27; block + bar re-worded to match the GM6 email
 // v3, founder Nov 27). "OFF" in caps; no dates beyond Monday Nov 30.
+// Nov 30 2026 (founder): renamed CYBER WEEK EXTENDED SALE (GM8 email wording),
+// no end date or time anywhere; the offer itself is unchanged.
 export const MEGA_COPY = {
-  bar: "BLACK FRIDAY MEGA SALE · 30% OFF + FREE 4-PACKS WITH EVERY $100 · Ends Monday 11:59 PM CT",
+  bar: "CYBER WEEK EXTENDED SALE · 30% OFF + FREE 4-PACKS WITH EVERY $100 · OUR BEST PRICES EVER",
   // Home + /products block, top to bottom (same lines as the email hero).
-  title: "BLACK FRIDAY",
-  kicker: "MEGA SALE",
+  title: "CYBER WEEK",
+  kicker: "EXTENDED SALE",
   big: ["30% OFF +", "FREE 4-PACKS"], // two lines, as in the email
   every: "WITH EVERY $100",
   pill: "OUR BEST PRICES EVER + FREE GIFTS",
@@ -151,7 +153,7 @@ export const MEGA_COPY = {
     { title: "PICK YOUR FREE 4-PACK.", sub: "Any flavor, any strength." },
   ],
   pdp: "FREE 4-pack with every $100 (after 30% OFF). No code needed.",
-  ended: "The Black Friday Mega Sale has ended, so we took out your free 4-pack.",
+  ended: "The free 4-pack offer has ended, so we took out your free 4-pack.",
   failed: "We couldn't add your free 4-pack right now. Please refresh, or reach out and we'll make it right.",
   dropped: (n: number) => `Your cart dropped below ${stepLabel(n)}, so we took out a free 4-pack.`,
   toast: (flavor: string) => `🎁 FREE 4-pack added! We picked ${flavor}. Tap Change flavor to switch.`,

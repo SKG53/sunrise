@@ -278,6 +278,22 @@ main { flex: 1; width: 100%; }
 /* Sale slide flips the whole field to the complementary deep purple. */
 .announcement-bar.is-sale { background: var(--tier-60); }
 .announcement-bar.is-sale:hover { background: #241730; }
+/* CYBER WEEK EXTENDED SALE (Nov 30): the Mega sale slide sits on the night
+   panel, navy #21285A → near-black #1A1A1A. The gradient is an overlay that
+   fades in, so the gold ↔ night swap keeps the bar's 450 ms fade. */
+.announcement-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(90deg, #21285A 0%, #1A1A1A 100%);
+  opacity: 0;
+  transition: opacity 450ms ease-out;
+  pointer-events: none;
+}
+.announcement-bar.is-sale.is-mega { background: #1A1A1A; }
+.announcement-bar.is-sale.is-mega::before { opacity: 1; }
+.announcement-bar.is-sale.is-mega:hover::before { opacity: 0; }
 
 /* Slides are stacked in one grid cell and cross left→right. */
 .announcement-bar-track { display: grid; position: relative; z-index: 2; }
@@ -311,7 +327,10 @@ main { flex: 1; width: 100%; }
   .announcement-bar-slide { font-size: calc(var(--base) * 0.36); }
 }
 
-/* Mini fireworks — the Spin & Save particle style, scaled for the bar. */
+/* Mini fireworks — the Spin & Save particle style, scaled for the bar.
+   Nov 30: also fired once by the Cyber Week block and the cart (`fw-layer`);
+   --fw-fly / --fw-len let them scale up (defaults = the bar's sizes). */
+.fw-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: visible; }
 .announcement-bar-fw { position: absolute; inset: -6px -2%; z-index: 1; pointer-events: none; overflow: visible; }
 .ann-burst { position: absolute; width: 0; height: 0; opacity: 0; animation: ann-burst-pop 1.2s ease-out forwards; }
 .ann-burst::before {
@@ -332,7 +351,7 @@ main { flex: 1; width: 100%; }
   top: 0;
   left: 0;
   width: 3px;
-  height: 13px;
+  height: var(--fw-len, 13px);
   margin-left: -1.5px;
   border-radius: 999px;
   background: currentColor;
@@ -354,7 +373,7 @@ main { flex: 1; width: 100%; }
 @keyframes ann-particle-fly {
   0% { transform: rotate(var(--rotate)) translateY(0) scale(1); opacity: 1; }
   50% { opacity: 0.95; }
-  100% { transform: rotate(var(--rotate)) translateY(36px) scale(0.1); opacity: 0; }
+  100% { transform: rotate(var(--rotate)) translateY(var(--fw-fly, 36px)) scale(0.1); opacity: 0; }
 }
 /* Reduced motion: still rotate (so both messages are seen) but drop the
    horizontal slide to a plain fade; fireworks are suppressed in the component. */

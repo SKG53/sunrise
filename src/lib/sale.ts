@@ -88,8 +88,9 @@ export const SALE_PHASES: SalePhase[] = [
     // "ten" code. Was 60.
     pctTen: 0,
     // Shown as "BLACK FRIDAY SALE" everywhere (founder, Nov 23; first asked
-    // Nov 14). Was "Holiday Sale".
-    name: "Black Friday Sale",
+    // Nov 14). Was "Holiday Sale". Nov 30: "Cyber Week Extended Sale"
+    // (founder; Cyber Week Extended Sale brief).
+    name: "Cyber Week Extended Sale",
     enabled: true,
     pairs: {
       site: { all: "SAVE30", ten: "SAVE60" },

@@ -30,6 +30,10 @@
 //      stepper or Remove, "Change flavor" opens a 12-can picker); an
 //      "Add 1 more 4-pack" nudge replaces CartSaleUpsell; the first gift
 //      shows a dismissible "FREE 4-pack added!" message (per session).
+//      Nov 30 (CYBER WEEK EXTENDED SALE): every time the free 4-pack count
+//      goes up while the drawer is open, the bar's fireworks burst once over
+//      the gift bar (none on load/reload/other-tab sync, none with reduced
+//      motion). The sale line's hint no longer mentions 10mg.
 //
 // SALE MODE (lib/sale.ts, Nov 2026): while a sale phase is on, the wallet UI
 // (deal block, chooser, "Your deals", foreign-code offer) is hidden; a sale
@@ -70,6 +74,7 @@ import {
 } from "@/lib/megaSale";
 import { CartSaleUpsell } from "./CartSaleUpsell";
 import { SaleTitle } from "./SaleFireworks";
+import { Fireworks } from "./AnnouncementBar";
 import { render10mgLockup } from "@/lib/sunrise-components";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -107,6 +112,18 @@ const giftFlavor = (handle: string) => {
 };
 const packLabel = (p: FourPack) => `${p.flavor} · ${p.tier}mg${p.cannabinoid ? ` +${p.cannabinoid}` : ""}`;
 const dealLabel = (code: string | null) => dealByCode(code)?.label ?? code ?? "";
+
+
+// Cyber Week gift bursts (Nov 30): spots over the gift bar; cream would vanish
+// on the cream drawer, so gold, orange, red and plum.
+const GIFT_FW_SPOTS = [
+  { left: "8%", top: "30%" },
+  { left: "30%", top: "10%" },
+  { left: "52%", top: "40%" },
+  { left: "74%", top: "12%" },
+  { left: "93%", top: "36%" },
+];
+const GIFT_FW_COLORS = ["#C4922A", "#DC7F27", "#CC1F39", "#822665"];
 
 export function CartDrawer() {
   const isOpen = useCartStore((s) => s.isOpen);
@@ -256,6 +273,27 @@ export function CartDrawer() {
   const earned = earnedGifts(items);
   const stepEndCents = (earned + 1) * MEGA_STEP_CENTS;
   const stepFill = Math.max(0, Math.min((qCents - earned * MEGA_STEP_CENTS) / MEGA_STEP_CENTS, 1));
+
+  // Cyber Week (Nov 30): one burst each time the free 4-pack count rises while
+  // the drawer is open. The baseline resets on open, so a reload, a page load
+  // or another tab's sync never fires one.
+  const giftCount = giftItems.length;
+  const giftBase = useRef<number | null>(null);
+  const [giftBurst, setGiftBurst] = useState(0);
+  useEffect(() => {
+    if (!isOpen || !megaOn) {
+      giftBase.current = null;
+      return;
+    }
+    if (giftBase.current === null) {
+      giftBase.current = giftCount;
+      return;
+    }
+    if (giftCount > giftBase.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setGiftBurst((b) => b + 1);
+    }
+    giftBase.current = giftCount;
+  }, [isOpen, megaOn, giftCount]);
   const nudgePack = useMemo(() => {
     if (!megaOn) return null;
     const top = topFlavor(items);
@@ -618,6 +656,9 @@ export function CartDrawer() {
   // gold/green; fills toward the next $100 of 30mg + 60mg after discounts.
   const megaBar = (
     <div className={`cart-gift-meter${earned > 0 ? " has-gift" : ""}`}>
+      {giftBurst > 0 && (
+        <Fireworks key={giftBurst} className="fw-layer cart-gift-fw" spots={GIFT_FW_SPOTS} colors={GIFT_FW_COLORS} />
+      )}
       <p className="cart-ship-text">
         <span aria-hidden="true">🎁 </span>
         {earned > 0 ? (
@@ -647,7 +688,7 @@ export function CartDrawer() {
   );
 
   const megaNudge = nudgePack ? (
-    <div className="cart-upsell cart-mega-nudge" aria-label="Mega Sale offer">
+    <div className="cart-upsell cart-mega-nudge" aria-label="Free 4-pack offer">
       <div className="cart-upsell-item">
         <img src={cardCanSrc(nudgePack.p.slug)} alt="" className="cart-upsell-img" loading="lazy" />
         <span className="cart-upsell-name">
@@ -967,7 +1008,7 @@ export function CartDrawer() {
                 <div className={`cart-row cart-code${savings > 0 ? " is-applied" : ""}`}>
                   <span className="cart-code-text">
                     {sale.name}
-                    {savings === 0 && <span className="cart-code-hint"> · applies to 30mg, 60mg and 10mg drinks automatically</span>}
+                    {savings === 0 && <span className="cart-code-hint"> · applies to 30mg + 60mg drinks automatically</span>}
                   </span>
                   {savings > 0 && <span>−{money(savings)}</span>}
                 </div>

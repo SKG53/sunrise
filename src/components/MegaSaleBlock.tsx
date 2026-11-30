@@ -4,10 +4,30 @@
 // SALE / 30% OFF + FREE 4-PACKS / WITH EVERY $100 / red pill, then HOW IT
 // WORKS in three steps. Deep-purple panel on the cream field. Shown only
 // while MEGA_SALE_ENABLED is true; nothing hides by date.
+//
+// CYBER WEEK EXTENDED SALE (Nov 30, founder): CYBER WEEK / EXTENDED SALE (GM8
+// email wording) on a night panel (navy #21285A → near-black #1A1A1A, gold
+// edge glow). One burst of the bar's fireworks the first time the block
+// scrolls into view; never again on that page view, none with reduced motion.
 
+import { useEffect, useRef, useState } from "react";
 import { MEGA_COPY } from "../lib/megaSale";
 import { MEGA_SALE_ENABLED } from "../lib/sale";
+import { Fireworks } from "./AnnouncementBar";
 import "./MegaSaleBlock.css";
+
+// Burst spots around the headline (percent of the panel) and night-panel colors
+// (gold, cream, orange, red: green and plum disappear on the navy).
+const BLOCK_FW_SPOTS = [
+  { left: "9%", top: "9%" },
+  { left: "91%", top: "8%" },
+  { left: "22%", top: "24%" },
+  { left: "78%", top: "22%" },
+  { left: "50%", top: "4%" },
+  { left: "12%", top: "36%" },
+  { left: "88%", top: "35%" },
+];
+const BLOCK_FW_COLORS = ["#C4922A", "#FEFBE0", "#DC7F27", "#CC1F39"];
 
 /** Keep "4-pack(s)" on one line (phones broke "FREE 4-" / "packs"). */
 function nb(text: string) {
@@ -40,11 +60,52 @@ const ICONS = [
 ];
 
 export function MegaSaleBlock({ className = "" }: { className?: string }) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [burst, setBurst] = useState(false);
+
+  // One-shot: fire once when the panel first comes into view. A first-time
+  // visitor sees the age gate on top of the page, so watching starts only once
+  // the gate is passed (same "sunrise:age-verified" signal the popup uses);
+  // otherwise the burst would play, unseen, under the gate.
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el || !MEGA_SALE_ENABLED) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof IntersectionObserver === "undefined") return;
+    let io: IntersectionObserver | null = null;
+    const watch = () => {
+      if (io) return;
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            setBurst(true);
+            io?.disconnect();
+          }
+        },
+        { threshold: 0.35 },
+      );
+      io.observe(el);
+    };
+    let verified = false;
+    try {
+      verified = sessionStorage.getItem("sunrise:age-verified") === "true";
+    } catch {
+      verified = true; // no storage: no gate state to wait on
+    }
+    if (verified) watch();
+    else window.addEventListener("sunrise:age-verified", watch);
+    return () => {
+      window.removeEventListener("sunrise:age-verified", watch);
+      io?.disconnect();
+    };
+  }, []);
+
   if (!MEGA_SALE_ENABLED) return null;
   return (
     <section className={`mega-block-section ${className}`.trim()} aria-labelledby="mega-block-title">
       <div className="container">
-        <div className="mega-block">
+        <div className="mega-block" ref={panelRef}>
+          {burst && <Fireworks className="fw-layer mega-block-fw" spots={BLOCK_FW_SPOTS} colors={BLOCK_FW_COLORS} />}
           <h2 id="mega-block-title" className="mega-block-head">
             <span className="mega-block-title">{MEGA_COPY.title}</span>
             <span className="mega-block-kicker">{MEGA_COPY.kicker}</span>
