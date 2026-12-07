@@ -19,9 +19,12 @@
 // nothing disappears automatically). Take it down by hand: delete this file +
 // its CSS and the one line each in routes/index.tsx, routes/products.tsx and
 // routes/products_.$slug.tsx.
+// Dec 7 2026 (founder): "Just remove the countdown and the associated
+// elements. Leave the federal deadline wording." The clock (4 boxes; the
+// d/h/m/s on product pages) is gone; the wording, date pill, headline and
+// button stay exactly as they were.
 
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import { ORDER_DEADLINE, ORDER_DEADLINE_LABEL } from "../lib/sale";
 import "./OrderCountdown.css";
 
@@ -56,47 +59,6 @@ const SHORT_DATE = (() => {
   return rest ? `${wd.trim().slice(0, 3)},${rest}` : d;
 })();
 
-type Parts = { d: string; h: string; m: string; s: string };
-const DASH: Parts = { d: "--", h: "--", m: "--", s: "--" };
-const pad = (n: number) => String(n).padStart(2, "0");
-function partsAt(now: number): Parts {
-  const left = Math.max(0, Math.floor((DEADLINE_MS - now) / 1000));
-  return {
-    d: pad(Math.floor(left / 86400)),
-    h: pad(Math.floor((left % 86400) / 3600)),
-    m: pad(Math.floor((left % 3600) / 60)),
-    s: pad(left % 60),
-  };
-}
-
-function useCountdown(): Parts {
-  const [p, setP] = useState<Parts>(DASH); // server + first client render
-  useEffect(() => {
-    let id: number | undefined;
-    const tick = () => {
-      const now = Date.now();
-      setP(partsAt(now));
-      if (now >= DEADLINE_MS && id !== undefined) {
-        window.clearInterval(id); // stays at 00; nothing hides
-        id = undefined;
-      }
-    };
-    tick();
-    if (Date.now() < DEADLINE_MS) id = window.setInterval(tick, 1000);
-    return () => {
-      if (id !== undefined) window.clearInterval(id);
-    };
-  }, []);
-  return p;
-}
-
-const UNITS: Array<{ k: keyof Parts; label: string; short: string }> = [
-  { k: "d", label: "Days", short: "d" },
-  { k: "h", label: "Hrs", short: "h" },
-  { k: "m", label: "Min", short: "m" },
-  { k: "s", label: "Sec", short: "s" },
-];
-
 export function OrderCountdown({
   variant = "full",
   className = "",
@@ -106,23 +68,12 @@ export function OrderCountdown({
   className?: string;
   ctaHref?: string;
 }) {
-  const p = useCountdown();
-
   if (variant === "compact") {
     return (
-      <div className={`order-cd-compact ${className}`.trim()} role="timer" aria-label={SR_LABEL}>
+      <div className={`order-cd-compact ${className}`.trim()} role="note" aria-label={SR_LABEL}>
         <span className="order-cd-compact-eyebrow" aria-hidden="true">Last day to order</span>
         <span className="order-cd-compact-sep" aria-hidden="true">·</span>
         <span className="order-cd-compact-date" aria-hidden="true">{SHORT_DATE}</span>
-        <span className="order-cd-compact-sep" aria-hidden="true">·</span>
-        <span className="order-cd-compact-clock" aria-hidden="true">
-          {UNITS.map((u) => (
-            <span key={u.k} className="order-cd-compact-unit">
-              {p[u.k]}
-              <small>{u.short}</small>
-            </span>
-          ))}
-        </span>
       </div>
     );
   }
@@ -138,14 +89,6 @@ export function OrderCountdown({
             the last day to order is
           </p>
           <p className="order-cd-pill">{ORDER_DEADLINE_LABEL.toUpperCase()}</p>
-          <div className="order-cd-clock">
-            {UNITS.map((u, i) => (
-              <div key={u.k} className={`order-cd-box is-${i}`}>
-                <span className="order-cd-num">{p[u.k]}</span>
-                <span className="order-cd-label">{u.label}</span>
-              </div>
-            ))}
-          </div>
           <svg className="order-cd-headline" viewBox={`0 0 ${HL_W} 215`} preserveAspectRatio="xMidYMid meet">
             <defs>
               <linearGradient id="order-cd-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={HL_W} y2="0">

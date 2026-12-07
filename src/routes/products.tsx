@@ -8,7 +8,8 @@ import { DealBanner } from "../components/DealBanner";
 import { SaleDeals } from "../components/SaleDeals";
 import { MegaSaleBlock } from "../components/MegaSaleBlock";
 import { OrderCountdown } from "../components/OrderCountdown";
-import { activeSale, MEGA_SALE_ENABLED } from "../lib/sale";
+import { activeSale, canBuyTier, MEGA_SALE_ENABLED } from "../lib/sale";
+import { cardCanSrc } from "@/lib/liveFourPacks";
 import {
   render5mgLockup,
   render10mgLockup,
@@ -859,6 +860,20 @@ function FlavorCan({ slug, flavorName }: { slug: string; flavorName: string }) {
   const mapping = getShopifyMapping(slug);
   const { product } = useShopifyProduct(mapping?.handle);
   const image = product?.node.images.edges[0]?.node;
+
+  // Dec 7 2026 (founder): 10mg Shopify products are Draft, so Shopify sends
+  // no image; those cards use the site's own can image instead.
+  if (!canBuyTier(parseInt(slug, 10))) {
+    return (
+      <div className="p-flavor-can has-image">
+        <img
+          src={cardCanSrc(slug)}
+          alt={`SUNRISE ${flavorName} hemp-infused THC seltzer can`}
+          loading="lazy"
+        />
+      </div>
+    );
+  }
 
   if (image?.url) {
     return (

@@ -6,14 +6,13 @@ import sunriseCss from "../styles/sunrise-shell.css?url";
 import cartDrawerCss from "../components/CartDrawer.css?url";
 import { useCartSync } from "../hooks/useCartSync";
 import { AgeGate } from "../components/AgeGate";
-import { SpinWheel } from "../components/SpinWheel";
 import { AnnouncementBar } from "../components/AnnouncementBar";
 import { captureUtms, captureAdVisitor, captureSessionUtms, captureEmailVisitor } from "../lib/utms";
 import { setIdentityKx } from "../lib/identity";
 import { initSiteEvents } from "../lib/siteEvents";
 import { captureDealCode } from "../lib/dealWallet";
-import { SalePopup } from "../components/SalePopup";
-import { captureSaleChannel, legacyOffersPaused, SALE_ENABLED } from "../lib/sale";
+import { EmailPopup } from "../components/EmailPopup";
+import { captureSaleChannel, legacyOffersPaused } from "../lib/sale";
 
 const GTM_ID = "GTM-M7W7CDK2";
 const GTM_HEAD_SCRIPT = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`;
@@ -179,9 +178,10 @@ function RootComponent() {
       <AnnouncementBar />
       <Outlet />
       <AgeGate />
-      {/* Sale on → the sale popup replaces Spin & Save (restore by setting
-          SALE_ENABLED = false in lib/sale.ts). */}
-      {SALE_ENABLED ? <SalePopup /> : <SpinWheel />}
+      {/* Dec 7 2026 (founder): the popup is a simple email sign-up
+          (EmailPopup), whatever the sale flags say. SalePopup.tsx and
+          SpinWheel.tsx are kept for rollback. */}
+      <EmailPopup />
     </>
   );
 }

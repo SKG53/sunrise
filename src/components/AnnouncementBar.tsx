@@ -108,8 +108,13 @@ export function Fireworks({
   );
 }
 
+/** Dec 7 2026 (founder): "remove the cyber week wording for sure. Just leave
+ *  the free shipping thing in the top bar." false = free-shipping line only,
+ *  on every page, whatever the sale flags say. true brings the sale slide back. */
+const SHOW_SALE_SLIDE = false;
+
 export function AnnouncementBar() {
-  const sale = activeSale();
+  const sale = SHOW_SALE_SLIDE ? activeSale() : null;
   const banners: Banner[] = sale && MEGA_SALE_ENABLED
     ? [
         {

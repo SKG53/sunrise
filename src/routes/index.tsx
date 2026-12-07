@@ -4,10 +4,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { S07Map } from "../components/S07Map";
 import { FreeSampleSection } from "../components/FreeSampleSection";
-import { SaleDeals } from "../components/SaleDeals";
-import { MegaSaleBlock } from "../components/MegaSaleBlock";
-import { OrderCountdown } from "../components/OrderCountdown";
-import { activeSale, MEGA_SALE_ENABLED } from "../lib/sale";
+import { activeSale } from "../lib/sale";
 import {
   renderWordmark,
   render5mgLockup,
@@ -363,36 +360,19 @@ function HomePage() {
           </div>
         </section>
 
-        {/* ── 02 · BRAND STATEMENT (sale: THE DEAL) ─────────────────────── */}
-        {/* During a sale phase (lib/sale.ts) the manifesto is replaced by the */}
-        {/* deal in the same gradient type-on treatment. Back automatically    */}
-        {/* when the sale ends.                                                */}
-        {/* 02a · BLACK FRIDAY MEGA SALE (MEGA_SALE_ENABLED, lib/sale.ts; manual flag),
-            above the federal-rules countdown (founder, Nov 27) */}
-        {sale && <MegaSaleBlock />}
-        {/* 02b · ORDER COUNTDOWN + federal line (replaces FederalDateNotice, Nov 23; no automatic end) */}
-        <OrderCountdown className={MEGA_SALE_ENABLED ? "is-mega" : ""} />
-        {/* 30% OFF block (ribbon + potency lockups): hidden while the Mega Sale
-            is on (founder, Nov 27); back when MEGA_SALE_ENABLED = false. */}
-        {sale ? (
-          MEGA_SALE_ENABLED ? null : <SaleDeals sale={sale} />
-        ) : (
-        <section className="s02-brand-statement">
+        {/* ── 02 · FEDERAL LINE (founder, Dec 7 2026) ──────────────────────
+            "Remove the entire cyber week extended sale element. Remove
+            everything until infused seltzers, simple ingredients. Just want a
+            simple FEDERAL HEMP RULES CHANGE / DECEMBER 11, 2026." Replaces
+            the Mega Sale block, the order countdown section, the 30% OFF
+            block and the manifesto on the home page only. */}
+        <section className="home-fed">
           <div className="container">
-            <h2 className="sr-only">Refresh the way the world drinks.</h2>
-            <div
-              ref={manifestoRef}
-              className={`s02-manifesto-stack${manifestoInView ? " in-view" : ""}`}
-              aria-label="Refresh the way the world drinks."
-            >
-              <S02Line text="REFRESH"   width={488.41} xShift={-5.62} gradId="s02-grad-refresh" charOffset={0}  />
-              <S02Line text="THE WAY"   width={514}                    gradId="s02-grad-theway"  charOffset={7}  />
-              <S02Line text="THE WORLD" width={669.72}                 gradId="s02-grad-world"   charOffset={14} />
-              <S02Line text="DRINKS"    width={410.96} xShift={-5.84} gradId="s02-grad-drinks"  charOffset={23} />
-            </div>
+            <h2 className="sr-only">Federal hemp rules change December 11, 2026.</h2>
+            <p className="home-fed-eyebrow" aria-hidden="true">Federal hemp rules change</p>
+            <p className="home-fed-pill" aria-hidden="true">DECEMBER 11, 2026</p>
           </div>
         </section>
-        )}
 
         {/* ── 03 · PRODUCT INTRO ────────────────────────────────────────── */}
         {/* Centered copy inside the container, followed by a 4-up grid of   */}

@@ -33,9 +33,7 @@ import { getShopifyMapping } from "@/lib/shopifyProductMap";
 import { fetchProductByHandle } from "@/lib/shopify";
 import { useShopifyProduct } from "@/hooks/useShopifyProduct";
 import { useCartStore } from "@/stores/cartStore";
-import { activeSale, canBuyTier, MEGA_SALE_ENABLED, NO_COUNTDOWN_TIERS, salePercentFor, salePrice, type SalePhase } from "@/lib/sale";
-import { MEGA_COPY } from "@/lib/megaSale";
-import { OrderCountdown } from "@/components/OrderCountdown";
+import { activeSale, canBuyTier, salePercentFor, salePrice, type SalePhase } from "@/lib/sale";
 // PD claim-strip icons — imported as raw SVG strings so they can be inlined
 // via dangerouslySetInnerHTML. The src/ versions use `fill: currentColor` for
 // the icon shape (cls-2), letting the parent's CSS `color` drive per-flavor
@@ -638,9 +636,7 @@ function ProductDetailPage() {
   const salePct = salePercentFor(product.tier, sale);
   // Tiers in NO_BUY_TIERS (lib/sale.ts; 10mg since Nov 25) get no Add to Your
   // Cart button; the page is otherwise unchanged (pack sizes and Qty stay).
-  // The Dec 6 countdown skips NO_COUNTDOWN_TIERS (10mg: last day was Nov 23).
   const canBuy = canBuyTier(product.tier);
-  const showCountdown = canBuy && !NO_COUNTDOWN_TIERS.includes(product.tier);
   // Sale: every pack size's list price, for the struck-through price on each
   // pack button (the sale applies to all volumes, on top of bulk savings).
   const packPrice = useMemo(() => {
@@ -933,6 +929,9 @@ function ProductDetailPage() {
                   );
                 })()}
 
+                {/* Dec 7 2026 (founder): no "Coming soon" on 10mg pages (their
+                    Shopify products are Draft, so there is no price to show). */}
+                {(canBuy || shopifyLoading || displayPrice) && (
                 <div className="pd-hero-price">
                   {shopifyMapping ? (
                     shopifyLoading ? (
@@ -956,17 +955,11 @@ function ProductDetailPage() {
                     <span className="pd-price-amount">$X.XX</span>
                   )}
                 </div>
-
-                {/* BLACK FRIDAY MEGA SALE (lib/megaSale.ts): 30mg + 60mg pages only. */}
-                {MEGA_SALE_ENABLED && salePct > 0 && (product.tier === 30 || product.tier === 60) && (
-                  <p className="pd-mega-line">
-                    <span aria-hidden="true">🎁 </span>
-                    {MEGA_COPY.pdp}
-                  </p>
                 )}
 
-                {/* Order countdown (compact): under the price, above the packs. */}
-                {showCountdown && <OrderCountdown variant="compact" />}
+                {/* Dec 7 2026 (founder): "The pdp's - remove everything except for
+                    the green 30% off text." The purple free 4-pack line and the
+                    red last-day-to-order pill are gone; prices stay as they are. */}
 
                 {shopifyMapping && packOptions.length > 1 && (
                   <div className="pd-hero-pack" role="radiogroup" aria-label="Pack size">
