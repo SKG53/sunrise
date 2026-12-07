@@ -5,10 +5,8 @@ import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { FreeSampleSection } from "../components/FreeSampleSection";
 import { DealBanner } from "../components/DealBanner";
-import { SaleDeals } from "../components/SaleDeals";
-import { MegaSaleBlock } from "../components/MegaSaleBlock";
-import { OrderCountdown } from "../components/OrderCountdown";
-import { activeSale, canBuyTier, MEGA_SALE_ENABLED } from "../lib/sale";
+import { FederalLine } from "../components/FederalLine";
+import { activeSale, canBuyTier } from "../lib/sale";
 import { cardCanSrc } from "@/lib/liveFourPacks";
 import {
   render5mgLockup,
@@ -509,22 +507,10 @@ function ProductsPage() {
           </p>
         </section>
 
-        {/* ── BLACK FRIDAY MEGA SALE (MEGA_SALE_ENABLED, lib/sale.ts; manual flag),
-             above the federal-rules countdown (founder, Nov 27) ── */}
-        {saleNow && <MegaSaleBlock className="is-products" />}
-
-        {/* ── ORDER COUNTDOWN to ORDER_DEADLINE (no automatic end; remove by hand) ── */}
-        <OrderCountdown className={MEGA_SALE_ENABLED ? "is-products is-mega" : "is-products"} ctaHref="#lineup" />
-
-        {/* ── SALE (lib/sale.ts): same sale block as home section 02. Hidden
-             while the Mega Sale is on (founder, Nov 27). ── */}
-        {saleNow && !MEGA_SALE_ENABLED && (
-          <SaleDeals
-            sale={saleNow}
-            showCta={false}
-            className={"is-products" + (SHOW_PRODUCTS_INTRO ? "" : " is-tight-below")}
-          />
-        )}
+        {/* Dec 7 2026 (founder, "match home page"): the Cyber Week block, the
+            order countdown section and the 30% OFF block are replaced by the
+            same federal line as home. */}
+        <FederalLine className="is-products" />
 
         {/* ── 02 · HERO (hidden while SHOW_PRODUCTS_INTRO is false) ────────── */}
         {!SHOW_PRODUCTS_INTRO && <h1 className="sr-only">Enjoy every sip and pour.</h1>}

@@ -996,6 +996,8 @@ function ProductDetailPage() {
                   </div>
                 )}
 
+                {/* Dec 7 2026 (founder): no Qty on pages with no Add to Cart (10mg). */}
+                {canBuy && (
                 <div className="pd-hero-qty">
                   <span className="pd-qty-label">Qty</span>
                   <button
@@ -1016,6 +1018,7 @@ function ProductDetailPage() {
                     +
                   </button>
                 </div>
+                )}
 
                 {canBuy && (
                 <div className="pd-hero-ctas">

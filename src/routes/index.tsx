@@ -5,6 +5,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { S07Map } from "../components/S07Map";
 import { FreeSampleSection } from "../components/FreeSampleSection";
 import { activeSale } from "../lib/sale";
+import { FederalLine } from "../components/FederalLine";
 import {
   renderWordmark,
   render5mgLockup,
@@ -365,14 +366,8 @@ function HomePage() {
             everything until infused seltzers, simple ingredients. Just want a
             simple FEDERAL HEMP RULES CHANGE / DECEMBER 11, 2026." Replaces
             the Mega Sale block, the order countdown section, the 30% OFF
-            block and the manifesto on the home page only. */}
-        <section className="home-fed">
-          <div className="container">
-            <h2 className="sr-only">Federal hemp rules change December 11, 2026.</h2>
-            <p className="home-fed-eyebrow" aria-hidden="true">Federal hemp rules change</p>
-            <p className="home-fed-pill" aria-hidden="true">DECEMBER 11, 2026</p>
-          </div>
-        </section>
+            block and the manifesto (components/FederalLine.tsx). */}
+        <FederalLine />
 
         {/* ── 03 · PRODUCT INTRO ────────────────────────────────────────── */}
         {/* Centered copy inside the container, followed by a 4-up grid of   */}
