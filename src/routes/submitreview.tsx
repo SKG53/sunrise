@@ -29,6 +29,7 @@ import {
 } from "../lib/reviewFlavors";
 import "./contact.css";
 import "./review.css";
+import { PRODUCTS_OFF } from "../lib/productsOff";
 
 export const Route = createFileRoute("/submitreview")({
   component: ReviewPage,
@@ -351,9 +352,12 @@ function ReviewPage() {
                     <div className="rv-fine">{REWARD_TERMS}</div>
 
                     <div className="c-success-ctas">
+                      {/* Products off (lib/productsOff.ts) */}
+                      {!PRODUCTS_OFF && (
                       <a href="/products" className="btn btn-primary">
                         Shop the Lineup
                       </a>
+                      )}
                       <button type="button" className="btn btn-secondary" onClick={resetForAnother}>
                         Add Another Review
                       </button>

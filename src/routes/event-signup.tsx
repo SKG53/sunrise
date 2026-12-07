@@ -16,6 +16,7 @@ import {
   getBasePx,
 } from '../lib/sunrise-components'
 import './contact.css'
+import { PRODUCTS_OFF } from "../lib/productsOff"
 
 const EVENT_NAME = 'SUNRISE Event'
 
@@ -385,7 +386,7 @@ function EventSignupPage() {
                           className={`es-card${f.comingSoon ? ' es-card-coming-soon' : ''}`}
                           style={{ borderColor: f.flavorColor }}
                         >
-                          {f.comingSoon ? (
+                          {f.comingSoon || PRODUCTS_OFF /* Products off (lib/productsOff.ts) */ ? (
                             inner
                           ) : (
                             <Link to="/products/$slug" params={{ slug }} className="es-card-link">

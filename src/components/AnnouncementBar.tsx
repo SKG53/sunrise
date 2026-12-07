@@ -29,6 +29,7 @@
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { activeSale, MEGA_SALE_ENABLED, SALE_ALL_LABEL } from "../lib/sale";
+import { PRODUCTS_OFF } from "../lib/productsOff";
 
 type Banner = { sale: boolean; node: ReactNode };
 
@@ -202,7 +203,8 @@ export function AnnouncementBar() {
         {banners.map((b, i) => (
           <a
             key={i}
-            href="/products"
+            // Products off (lib/productsOff.ts): plain text, not a link.
+            href={PRODUCTS_OFF ? undefined : "/products"}
             className={
               "announcement-bar-slide" +
               (b.sale ? " is-sale-slide" : "") +

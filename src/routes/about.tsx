@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import "./about.css";
+import { PRODUCTS_OFF } from "../lib/productsOff";
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,
@@ -172,7 +173,8 @@ function AboutPage() {
                 </p>
               </div>
               <div className="a-ptp-ctas">
-                <a href="/products" className="btn btn-on-color">Shop the Lineup</a>
+                {/* Products off (lib/productsOff.ts) */}
+                {!PRODUCTS_OFF && <a href="/products" className="btn btn-on-color">Shop the Lineup</a>}
                 <a href="/find" className="btn btn-on-color-ghost">
                   Find Near You
                 </a>

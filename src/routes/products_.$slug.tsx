@@ -6,7 +6,8 @@
 // 01 Breadcrumb → 02 Hero → 06 Cannabinoid (variant only) → 03 Stat Strip
 // → 05 Others in Tier → 04 Ingredients → 07 FAQ → 08 PtP band → Footer
 
-import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { createFileRoute, notFound, Link, redirect } from "@tanstack/react-router";
+import { PRODUCTS_OFF, productsOffHref } from "@/lib/productsOff";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
@@ -292,6 +293,10 @@ function getFaqsForProduct(p: Product): Array<{ q: string; a: string }> {
 
 // ── ROUTE ────────────────────────────────────────────────────────────────
 export const Route = createFileRoute("/products_/$slug")({
+  // Products off (lib/productsOff.ts): every product page sends visitors home.
+  beforeLoad: ({ location }) => {
+    if (PRODUCTS_OFF) throw redirect({ href: productsOffHref(location.searchStr), statusCode: 302 });
+  },
   component: ProductDetailPage,
   loader: async ({ params }) => {
     // HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — non-live slugs return 404

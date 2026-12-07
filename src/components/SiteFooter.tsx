@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { renderWordmark, getBasePx } from "../lib/sunrise-components";
 import { readUtms } from "../lib/utms";
 import { setIdentityEmail } from "../lib/identity";
+import { PRODUCTS_OFF } from "../lib/productsOff";
 
 // ── ACTIVE POTENCY CLEANUP FLAG ───────────────────────────────────────
 // 2026-05-08: When false, hides Shop column links to non-live tiers (5mg
@@ -119,14 +120,15 @@ export function SiteFooter() {
           <div className="footer-col">
             <div className="footer-col-label">Shop</div>
             <ul>
-              <li><a href="/products">All Products</a></li>
+              {/* Products off (lib/productsOff.ts): only Find Near You stays. */}
+              {!PRODUCTS_OFF && <li><a href="/products">All Products</a></li>}
               {/* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — flag-gated */}
-              {SHOW_NON_LIVE_PRODUCTS && (
+              {!PRODUCTS_OFF && SHOW_NON_LIVE_PRODUCTS && (
                 <li><a href="/products?tier=5">5mg THC</a></li>
               )}
-              <li><a href="/products?tier=10">10mg THC</a></li>
-              <li><a href="/products?tier=30">30mg THC</a></li>
-              <li><a href="/products?tier=60">60mg THC</a></li>
+              {!PRODUCTS_OFF && <li><a href="/products?tier=10">10mg THC</a></li>}
+              {!PRODUCTS_OFF && <li><a href="/products?tier=30">30mg THC</a></li>}
+              {!PRODUCTS_OFF && <li><a href="/products?tier=60">60mg THC</a></li>}
               <li><a href="/find">Find Near You</a></li>
             </ul>
           </div>

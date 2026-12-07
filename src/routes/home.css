@@ -1181,3 +1181,10 @@
 @media (prefers-reduced-motion: reduce) {
   .s04-ing-name::after { animation: none; }
 }
+
+/* Products off (lib/productsOff.ts, founder Dec 7 2026): the can cards and
+   tier cards stay as plain blocks — no hover lift, no pointer. */
+.s03-card.is-static:hover { transform: none; box-shadow: none; }
+.s03-card.is-static .s03-card-link { cursor: default; }
+.s06-card.is-static { cursor: default; }
+.s06-card.is-static:hover { transform: none; }

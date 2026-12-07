@@ -7,6 +7,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { readUtms } from "../lib/utms";
 import "./contact.css";
+import { PRODUCTS_OFF } from "../lib/productsOff";
 
 // Accepted topic values for the URL param routing layer. Keep in sync with
 // Find page hrefs: /contact?topic=wholesale, /contact?topic=retailer-request.
@@ -170,13 +171,17 @@ function ContactPage() {
                     <div className="c-success-eyebrow">Message Sent</div>
                     <div className="c-success-headline">Thanks for reaching out</div>
                     <p className="c-success-body">
-                      We've got your note and will be in touch soon. In the
-                      meantime, feel free to explore the lineup.
+                      {PRODUCTS_OFF
+                        ? "We've got your note and will be in touch soon."
+                        : "We've got your note and will be in touch soon. In the meantime, feel free to explore the lineup."}
                     </p>
                     <div className="c-success-ctas">
+                      {/* Products off (lib/productsOff.ts) */}
+                      {!PRODUCTS_OFF && (
                       <a href="/products" className="btn btn-primary">
                         See the Lineup
                       </a>
+                      )}
                       <button
                         type="button"
                         className="btn btn-secondary"

@@ -6,6 +6,7 @@ import { S07Map } from "../components/S07Map";
 import { FreeSampleSection } from "../components/FreeSampleSection";
 import { activeSale } from "../lib/sale";
 import { FederalLine } from "../components/FederalLine";
+import { PRODUCTS_OFF } from "../lib/productsOff";
 import {
   renderWordmark,
   render5mgLockup,
@@ -216,6 +217,26 @@ function S02Line({
   );
 }
 
+// Products off (lib/productsOff.ts): the home can cards and tier cards stay,
+// but as plain blocks (no link, no hover lift) with no Buy Now / Explore.
+function S03CardLink({ slug, children }: { slug: string; children: React.ReactNode }) {
+  if (PRODUCTS_OFF) return <div className="s03-card-link">{children}</div>;
+  return (
+    <Link to="/products/$slug" params={{ slug }} className="s03-card-link">
+      {children}
+    </Link>
+  );
+}
+function TierCard({ tier, children }: { tier: "5" | "10" | "30" | "60"; children: React.ReactNode }) {
+  const cls = `s06-card t${tier}`;
+  if (PRODUCTS_OFF) return <div className={cls + " is-static"}>{children}</div>;
+  return (
+    <a href={`/products?tier=${tier}`} className={cls}>
+      {children}
+    </a>
+  );
+}
+
 function HomePage() {
   // Sale on → section 02 shows the deal instead of the manifesto.
   const sale = activeSale();
@@ -398,14 +419,10 @@ function HomePage() {
                 return (
                   <div
                     key={card.slug}
-                    className="s03-card"
+                    className={"s03-card" + (PRODUCTS_OFF ? " is-static" : "")}
                     style={{ ["--card-flavor-color" as string]: card.color } as React.CSSProperties}
                   >
-                    <Link
-                      to="/products/$slug"
-                      params={{ slug: card.slug }}
-                      className="s03-card-link"
-                    >
+                    <S03CardLink slug={card.slug}>
                       <div className="s03-card-can" style={{ background: card.color }}>
                         <img
                           src={`/images/cans/${card.slug}.webp`}
@@ -438,7 +455,8 @@ function HomePage() {
                         </div>
                         <div className="s03-card-descriptor">{card.descriptor}</div>
                       </div>
-                    </Link>
+                    </S03CardLink>
+                    {!PRODUCTS_OFF && (
                     <div className="s03-card-cta">
                       <Link
                         to="/products/$slug"
@@ -449,6 +467,7 @@ function HomePage() {
                         Buy Now
                       </Link>
                     </div>
+                    )}
                   </div>
                 );
               })}
@@ -467,11 +486,13 @@ function HomePage() {
                 and inherits the btn-arrow-dance hover animation, so
                 the hover behavior matches every other button on the
                 site without per-element wiring.                          */}
+            {!PRODUCTS_OFF && (
             <div className="home-section-cta-row">
               <Link to="/products" className="btn btn-primary btn-xl">
                 See the Full Lineup
               </Link>
             </div>
+            )}
           </div>
         </section>
 
@@ -491,7 +512,7 @@ function HomePage() {
                   COMING SOON placeholder — a <div> (no navigation), greyed via
                   .s06-card-soon, with the Explore footer kept for visual parity. */}
               {SHOW_NON_LIVE_PRODUCTS ? (
-              <a href="/products?tier=5" className="s06-card t5">
+              <TierCard tier="5">
                 <div className="s06-lockup-slot" ref={lockup5Ref} />
                 <div className="s06-card-meta">
                   <div className="s06-card-name">Subtle<br />Lift</div>
@@ -500,8 +521,8 @@ function HomePage() {
                     First times, mid-week refreshments, or social sessions.
                   </div>
                 </div>
-                <div className="s06-card-footer"><span className="s06-card-footer-label">Explore</span><span className="s06-card-footer-arrow">→</span></div>
-              </a>
+                {!PRODUCTS_OFF && <div className="s06-card-footer"><span className="s06-card-footer-label">Explore</span><span className="s06-card-footer-arrow">→</span></div>}
+              </TierCard>
               ) : (
               <div className="s06-card t5 s06-card-soon" aria-label="5mg tier - coming soon">
                 <span className="s06-soon-badge">Coming Soon</span>
@@ -513,10 +534,10 @@ function HomePage() {
                     First times, mid-week refreshments, or social sessions.
                   </div>
                 </div>
-                <div className="s06-card-footer"><span className="s06-card-footer-label">Explore</span><span className="s06-card-footer-arrow">→</span></div>
+                {!PRODUCTS_OFF && <div className="s06-card-footer"><span className="s06-card-footer-label">Explore</span><span className="s06-card-footer-arrow">→</span></div>}
               </div>
               )}
-              <a href="/products?tier=10" className="s06-card t10">
+              <TierCard tier="10">
                 <div className="s06-lockup-slot" ref={lockup10Ref} />
                 <div className="s06-card-meta">
                   <div className="s06-card-name">Perfect<br />Buzz</div>
@@ -525,9 +546,9 @@ function HomePage() {
                     Casual sips, afternoon resets, or fun social gatherings.
                   </div>
                 </div>
-                <div className="s06-card-footer"><span className="s06-card-footer-label">Explore</span><span className="s06-card-footer-arrow">→</span></div>
-              </a>
-              <a href="/products?tier=30" className="s06-card t30">
+                {!PRODUCTS_OFF && <div className="s06-card-footer"><span className="s06-card-footer-label">Explore</span><span className="s06-card-footer-arrow">→</span></div>}
+              </TierCard>
+              <TierCard tier="30">
                 <div className="s06-lockup-slot" ref={lockup30Ref} />
                 <div className="s06-card-meta">
                   <div className="s06-card-name">Deeper<br />Dive</div>
@@ -536,9 +557,9 @@ function HomePage() {
                     Extended sessions, creative inspirations, or evening unwinds.
                   </div>
                 </div>
-                <div className="s06-card-footer"><span className="s06-card-footer-label">Explore</span><span className="s06-card-footer-arrow">→</span></div>
-              </a>
-              <a href="/products?tier=60" className="s06-card t60">
+                {!PRODUCTS_OFF && <div className="s06-card-footer"><span className="s06-card-footer-label">Explore</span><span className="s06-card-footer-arrow">→</span></div>}
+              </TierCard>
+              <TierCard tier="60">
                 <div className="s06-lockup-slot" ref={lockup60Ref} />
                 <div className="s06-card-meta">
                   <div className="s06-card-name">Elevated<br />Experience</div>
@@ -547,8 +568,8 @@ function HomePage() {
                     Late nights, deep decompressions, or weekend relaxation.
                   </div>
                 </div>
-                <div className="s06-card-footer"><span className="s06-card-footer-label">Explore</span><span className="s06-card-footer-arrow">→</span></div>
-              </a>
+                {!PRODUCTS_OFF && <div className="s06-card-footer"><span className="s06-card-footer-label">Explore</span><span className="s06-card-footer-arrow">→</span></div>}
+              </TierCard>
             </div>
 
             {/* Section-closing bridge CTA — same vocabulary as the S03      */}
@@ -558,17 +579,19 @@ function HomePage() {
             {/* invitation. The two pathways feed the same destination     */}
             {/* (/products), but offer different organizing axes — flavor   */}
             {/* (S03) or potency (S06).                                     */}
+            {!PRODUCTS_OFF && (
             <div className="home-section-cta-row">
               <Link to="/products" className="btn btn-primary btn-xl">
                 See the Full Lineup
               </Link>
             </div>
+            )}
           </div>
         </section>
 
         {/* ── 04b · FREE SAMPLES ────────────────────────────────────────── */}
         {/* Reusable WEBFREECAN section (components/FreeSampleSection.tsx). */}
-        <FreeSampleSection />
+        {!PRODUCTS_OFF && <FreeSampleSection />}
 
         {/* ── 05 · WHAT'S INSIDE ────────────────────────────────────────── */}
         <section id="whats-inside" className="s04-whats-inside">

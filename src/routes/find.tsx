@@ -26,6 +26,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { loadGoogleMaps, MAP_STYLE } from "../lib/googleMaps";
 import { renderWordmark, getBasePx } from "../lib/sunrise-components";
 import "./find.css";
+import { PRODUCTS_OFF } from "../lib/productsOff";
 
 export const Route = createFileRoute("/find")({
   component: FindPage,
@@ -208,9 +209,12 @@ function FindPage() {
                 </p>
               </div>
               <div className="f-fallback-ctas">
+                {/* Products off (lib/productsOff.ts) */}
+                {!PRODUCTS_OFF && (
                 <a href="/products" className="btn btn-on-color">
                   Shop Online
                 </a>
+                )}
                 <a href="/about" className="btn btn-on-color-ghost">
                   Our Story
                 </a>

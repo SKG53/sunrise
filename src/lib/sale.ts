@@ -39,6 +39,7 @@
 // changes SALE_ENABLED or a phase's `enabled` by hand. Keep ONE phase enabled.
 
 import { tierOf } from "./deals";
+import { PRODUCTS_OFF, productsOffHref } from "./productsOff";
 
 export const SALE_ENABLED = true;
 
@@ -298,5 +299,7 @@ export function sameCodes(a: string[], b: string[]): boolean {
 // the sale. Their routes call this in beforeLoad: while a phase is on they
 // send the visitor to /products, keeping the query string (UTMs, ?code=).
 export function pausedForSale(searchStr: string): string | null {
+  // Products off (lib/productsOff.ts): these buying pages go to home instead.
+  if (PRODUCTS_OFF) return productsOffHref(searchStr);
   return legacyOffersPaused() ? `/products${searchStr}` : null;
 }

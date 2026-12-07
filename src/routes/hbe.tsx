@@ -21,6 +21,7 @@ import { useShopifyProduct } from '@/hooks/useShopifyProduct'
 import './contact.css'
 import './home.css'
 import './products.css'
+import { PRODUCTS_OFF } from "../lib/productsOff"
 
 const EVENT_NAME = 'Hemp Beverage Expo'
 
@@ -490,7 +491,8 @@ function EventSignupPage() {
                   .map((f, i) => (
                     <a
                       key={i}
-                      href={`/products/${toSlug(activeTier, f)}`}
+                      // Products off (lib/productsOff.ts): not a link, no Buy Now.
+                      href={PRODUCTS_OFF ? undefined : `/products/${toSlug(activeTier, f)}`}
                       className="p-flavor-card"
                       aria-label={`${f.name} - ${TIERS[activeTier].name}${f.cannabinoid ? ` with ${f.cannabinoid}` : ''}`}
                       style={{ ['--flavor-color' as string]: f.flavorColor } as React.CSSProperties}
@@ -503,10 +505,12 @@ function EventSignupPage() {
                           <div className="p-flavor-pill">{CANNABINOID_EFFECT[f.cannabinoid]}</div>
                         )}
                       </div>
+                      {!PRODUCTS_OFF && (
                       <div className="p-flavor-cta">
                         <span className="p-flavor-cta-label">Buy Now</span>
                         <span className="p-flavor-cta-arrow">→</span>
                       </div>
+                      )}
                       {f.cannabinoid && (
                         <span
                           className="p-flavor-corner"

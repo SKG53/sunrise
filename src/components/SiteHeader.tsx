@@ -7,12 +7,14 @@
 import { useEffect, useRef, useState } from "react";
 import { renderWordmark, getBasePx } from "../lib/sunrise-components";
 import { CartDrawer } from "./CartDrawer";
+import { PRODUCTS_OFF } from "../lib/productsOff";
 
 type NavKey = "home" | "products" | "about" | "find" | "faq" | "wholesale" | "contact";
 
 const NAV_LINKS: { key: NavKey; href: string; label: string }[] = [
   { key: "home",      href: "/",          label: "Home" },
-  { key: "products",  href: "/products",  label: "Products" },
+  // Products off (lib/productsOff.ts): no Products link.
+  ...(PRODUCTS_OFF ? [] : [{ key: "products" as NavKey, href: "/products", label: "Products" }]),
   { key: "about",     href: "/about",     label: "About" },
   { key: "find",      href: "/find",      label: "Find" },
   { key: "wholesale", href: "/wholesale", label: "Wholesale" },
@@ -82,7 +84,8 @@ export function SiteHeader({ activeNav }: { activeNav?: NavKey }) {
             rel="noopener noreferrer"
             className="nav-cta solid"
           ><span className="no-transform">COAs</span></a>
-          <CartDrawer />
+          {/* Products off (lib/productsOff.ts): no cart. */}
+          {!PRODUCTS_OFF && <CartDrawer />}
           <button
             type="button"
             className="nav-hamburger"

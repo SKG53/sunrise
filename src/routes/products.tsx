@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { PRODUCTS_OFF, productsOffHref } from "@/lib/productsOff";
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import { SiteHeader } from "../components/SiteHeader";
@@ -24,6 +25,10 @@ import { useShopifyProduct } from "@/hooks/useShopifyProduct";
 import "./products.css";
 
 export const Route = createFileRoute("/products")({
+  // Products off (lib/productsOff.ts): the page sends visitors home.
+  beforeLoad: ({ location }) => {
+    if (PRODUCTS_OFF) throw redirect({ href: productsOffHref(location.searchStr), statusCode: 302 });
+  },
   component: ProductsPage,
   head: () => ({
     meta: [

@@ -12,6 +12,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { readUtms } from "../lib/utms";
 import "./wholesale.css";
+import { PRODUCTS_OFF } from "../lib/productsOff";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -189,14 +190,17 @@ function WholesalePage() {
                     <div className="w-success-eyebrow">Inquiry Sent</div>
                     <div className="w-success-headline">Thanks for reaching out</div>
                     <p className="w-success-body">
-                      We've got your wholesale inquiry and our team will follow
-                      up within two business days. In the meantime, explore the
-                      lineup.
+                      {PRODUCTS_OFF
+                        ? "We've got your wholesale inquiry and our team will follow up within two business days."
+                        : "We've got your wholesale inquiry and our team will follow up within two business days. In the meantime, explore the lineup."}
                     </p>
                     <div className="w-success-ctas">
+                      {/* Products off (lib/productsOff.ts) */}
+                      {!PRODUCTS_OFF && (
                       <a href="/products" className="btn btn-primary">
                         See the Lineup
                       </a>
+                      )}
                       <button
                         type="button"
                         className="btn btn-secondary"
