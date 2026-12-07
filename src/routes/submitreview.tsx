@@ -16,7 +16,8 @@
 // ?product=<slug>[,<slug>…] pre-selects flavors (site slugs, e.g.
 // ?product=60mg-blackberry-cbn). ?order= is optional and passed through.
 
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { PRODUCTS_OFF, THC_OFF, productsOffHref } from "../lib/productsOff";
 import { useEffect, useRef, useState } from "react";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
@@ -29,9 +30,12 @@ import {
 } from "../lib/reviewFlavors";
 import "./contact.css";
 import "./review.css";
-import { PRODUCTS_OFF } from "../lib/productsOff";
 
 export const Route = createFileRoute("/submitreview")({
+  // No THC (lib/productsOff.ts): this page sends visitors home.
+  beforeLoad: ({ location }) => {
+    if (THC_OFF) throw redirect({ href: productsOffHref(location.searchStr), statusCode: 302 });
+  },
   component: ReviewPage,
   head: () => ({
     meta: [

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import "./shipping-policy.css";
+import { THC_OFF } from "../lib/productsOff";
 
 export const Route = createFileRoute("/shipping-policy")({
   component: ShippingPolicyPage,
@@ -62,7 +63,8 @@ function ShippingPolicyPage() {
                   or Hawaii.
                 </p>
                 <p>
-                  Hemp-derived Delta-9 THC products are subject to
+                  {/* No THC (lib/productsOff.ts) */}
+                  {THC_OFF ? "Hemp-derived products are subject to" : "Hemp-derived Delta-9 THC products are subject to"}
                   state-by-state regulations that continue to evolve. We
                   follow local regulations, and shipment to all 50 states is
                   not possible at this time.{" "}

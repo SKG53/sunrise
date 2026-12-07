@@ -23,3 +23,23 @@ export const PRODUCTS_OFF = true;
 /** Where a products / buying URL goes while PRODUCTS_OFF: home, keeping the
  *  query string (UTMs, ?code=) so ad and email tracking still lands. */
 export const productsOffHref = (searchStr = "") => `/${searchStr}`;
+
+// NO THC (founder, Dec 7 2026): "The images of the cans and any reference to
+// THC also has to disappear." "The payment processor needs to feel like we
+// don't sell thc anymore. We can undo later if we want." Founder's calls:
+// policies too; FAQ offline; age gate removed (email popup stays); home keeps
+// What's Inside (sun icon in place of the can) and gets only the CBG and CBN
+// cards (no THC, no THCV); every other THC section, can image, THC word and
+// THC page goes.
+//
+// true = no THC anywhere on the site. It turns off:
+//   age gate (routes/__root.tsx; EmailPopup no longer waits for it)
+//   footer "Consume Responsibly" THC warning; COAs links (header, menu, footer)
+//   home: can cards + dose cards → CBG / CBN cards; What's Inside centre can →
+//     sun icon; story block without cans; home FAQ block (routes/index.tsx)
+//   About: can strip; "weedy"; COA line (routes/about.tsx)
+//   FAQ, /hbe, /event-signup, /social, /submitreview, /reviewsubmit → home
+//   THC wording in page descriptions and in Terms, Shipping, Privacy, Refund
+//   sitemap: no /faq
+// false brings every one of these back exactly as it was.
+export const THC_OFF = true;

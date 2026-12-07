@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { renderWordmark, getBasePx } from "../lib/sunrise-components";
 import { CartDrawer } from "./CartDrawer";
-import { PRODUCTS_OFF } from "../lib/productsOff";
+import { PRODUCTS_OFF, THC_OFF } from "../lib/productsOff";
 
 type NavKey = "home" | "products" | "about" | "find" | "faq" | "wholesale" | "contact";
 
@@ -78,12 +78,15 @@ export function SiteHeader({ activeNav }: { activeNav?: NavKey }) {
         </nav>
 
         <div className="nav-right">
+          {/* No THC (lib/productsOff.ts): no COAs button. */}
+          {!THC_OFF && (
           <a
             href="https://marketing8710.wixstudio.com/beverage-manufacture/blank"
             target="_blank"
             rel="noopener noreferrer"
             className="nav-cta solid"
           ><span className="no-transform">COAs</span></a>
+          )}
           {/* Products off (lib/productsOff.ts): no cart. */}
           {!PRODUCTS_OFF && <CartDrawer />}
           <button
@@ -142,6 +145,8 @@ export function SiteHeader({ activeNav }: { activeNav?: NavKey }) {
               </a>
             ))}
           </nav>
+          {/* No THC (lib/productsOff.ts): no COAs button. */}
+          {!THC_OFF && (
           <div className="mobile-menu-ctas">
             <a
               href="https://marketing8710.wixstudio.com/beverage-manufacture/blank"
@@ -151,6 +156,7 @@ export function SiteHeader({ activeNav }: { activeNav?: NavKey }) {
               onClick={closeMenu}
             >COAs</a>
           </div>
+          )}
         </div>
       </div>
     </>

@@ -6,6 +6,7 @@ import sunriseCss from "../styles/sunrise-shell.css?url";
 import cartDrawerCss from "../components/CartDrawer.css?url";
 import { useCartSync } from "../hooks/useCartSync";
 import { AgeGate } from "../components/AgeGate";
+import { THC_OFF } from "../lib/productsOff";
 import { AnnouncementBar } from "../components/AnnouncementBar";
 import { captureUtms, captureAdVisitor, captureSessionUtms, captureEmailVisitor } from "../lib/utms";
 import { setIdentityKx } from "../lib/identity";
@@ -70,11 +71,12 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "SUNRISE · Hemp-Infused Seltzer" },
-      { name: "description", content: "SUNRISE hemp-infused seltzer. Simple ingredients, pure cane sugar, federally-legal Delta-9 THC across 10mg, 30mg, and 60mg potency tiers." },
+      // No THC (lib/productsOff.ts): THC-free default description.
+      { name: "description", content: THC_OFF ? "SUNRISE crafted beverages. Simple ingredients, pure cane sugar, made in small batches in Tulsa, Oklahoma." : "SUNRISE hemp-infused seltzer. Simple ingredients, pure cane sugar, federally-legal Delta-9 THC across 10mg, 30mg, and 60mg potency tiers." },
       { name: "author", content: "SUNRISE Beverage" },
       { property: "og:site_name", content: "SUNRISE Beverage" },
       { property: "og:title", content: "SUNRISE · Hemp-Infused Seltzer" },
-      { property: "og:description", content: "SUNRISE hemp-infused seltzer. Simple ingredients, pure cane sugar, federally-legal Delta-9 THC across 10mg, 30mg, and 60mg potency tiers." },
+      { property: "og:description", content: THC_OFF ? "SUNRISE crafted beverages. Simple ingredients, pure cane sugar, made in small batches in Tulsa, Oklahoma." : "SUNRISE hemp-infused seltzer. Simple ingredients, pure cane sugar, federally-legal Delta-9 THC across 10mg, 30mg, and 60mg potency tiers." },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.savorsunrise.com/og/SUNRISE_OG_Default_v1.png" },
     ],
@@ -177,7 +179,8 @@ function RootComponent() {
     <>
       <AnnouncementBar />
       <Outlet />
-      <AgeGate />
+      {/* No THC (lib/productsOff.ts): no age gate. */}
+      {!THC_OFF && <AgeGate />}
       {/* Dec 7 2026 (founder): the popup is a simple email sign-up
           (EmailPopup), whatever the sale flags say. SalePopup.tsx and
           SpinWheel.tsx are kept for rollback. */}

@@ -1,6 +1,7 @@
 // Simple event signup page — collects name, email, phone and pushes the
 // attendee into HubSpot via /api/public/event-signup.
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
+import { PRODUCTS_OFF, THC_OFF, productsOffHref } from '../lib/productsOff'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
@@ -21,7 +22,6 @@ import { useShopifyProduct } from '@/hooks/useShopifyProduct'
 import './contact.css'
 import './home.css'
 import './products.css'
-import { PRODUCTS_OFF } from "../lib/productsOff"
 
 const EVENT_NAME = 'Hemp Beverage Expo'
 
@@ -120,6 +120,10 @@ function renderEffectSymbol(cann: Cannabinoid | null, base: number, color: strin
 }
 
 export const Route = createFileRoute('/hbe')({
+  // No THC (lib/productsOff.ts): this page sends visitors home.
+  beforeLoad: ({ location }) => {
+    if (THC_OFF) throw redirect({ href: productsOffHref(location.searchStr), statusCode: 302 });
+  },
   component: EventSignupPage,
   head: () => ({
     meta: [

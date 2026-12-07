@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { renderWordmark, getBasePx } from "../lib/sunrise-components";
 import { readUtms } from "../lib/utms";
 import { setIdentityEmail } from "../lib/identity";
-import { PRODUCTS_OFF } from "../lib/productsOff";
+import { PRODUCTS_OFF, THC_OFF } from "../lib/productsOff";
 
 // ── ACTIVE POTENCY CLEANUP FLAG ───────────────────────────────────────
 // 2026-05-08: When false, hides Shop column links to non-live tiers (5mg
@@ -140,8 +140,9 @@ export function SiteFooter() {
               <li><a href="/about">About</a></li>
               <li><a href="/contact">Contact</a></li>
               <li><a href="/contact?topic=wholesale">Wholesale</a></li>
-              <li><a href="https://marketing8710.wixstudio.com/beverage-manufacture/blank" target="_blank" rel="noopener noreferrer">COAs</a></li>
-              <li><a href="/submitreview">Submit Review</a></li>
+              {/* No THC (lib/productsOff.ts): no COAs, no review page. */}
+              {!THC_OFF && <li><a href="https://marketing8710.wixstudio.com/beverage-manufacture/blank" target="_blank" rel="noopener noreferrer">COAs</a></li>}
+              {!THC_OFF && <li><a href="/submitreview">Submit Review</a></li>}
             </ul>
           </div>
 
@@ -153,7 +154,8 @@ export function SiteFooter() {
           <div className="footer-col">
             <div className="footer-col-label">Support</div>
             <ul>
-              <li><a href="/faq">FAQs</a></li>
+              {/* No THC (lib/productsOff.ts): FAQ is offline. */}
+              {!THC_OFF && <li><a href="/faq">FAQs</a></li>}
               <li><a href="/shipping-policy">Shipping Policy</a></li>
               <li><a href="/refund-policy">Refund Policy</a></li>
               <li><a href="/privacy-policy">Privacy Policy</a></li>
@@ -176,7 +178,7 @@ export function SiteFooter() {
             </div>
             {/* Easter-egg link to the hidden /social page. Sized at 25% of  */}
             {/* the .footer-col-label scale, dimmed cream — barely visible.  */}
-            <a href="/social" className="footer-social-easter-egg">Social</a>
+            {!THC_OFF && <a href="/social" className="footer-social-easter-egg">Social</a>}
           </div>
         </div>
 
@@ -184,12 +186,15 @@ export function SiteFooter() {
         {/* Full-width compliance disclaimer. Mini "CONSUME RESPONSIBLY"      */}
         {/* header acts as a section label so the regulatory copy below reads */}
         {/* as a deliberate consumer-safety block, not anonymous fine print.  */}
+        {/* No THC (lib/productsOff.ts): no THC warning block. */}
+        {!THC_OFF && (
         <div className="footer-disclaimer">
           <div className="footer-disclaimer-inner">
             <div className="footer-disclaimer-heading">Consume Responsibly</div>
             Hemp-derived Delta-9 THC products. For adults 21 and over. Do not drive or operate machinery after consumption. Keep out of reach of children and pets. These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Contains hemp-derived cannabinoids. Compliant with the 2018 Farm Bill.
           </div>
         </div>
+        )}
 
         {/* ── Legal bar ── */}
         {/* Two-column row: copyright on the left, secondary legal links on  */}

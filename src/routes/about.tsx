@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import "./about.css";
-import { PRODUCTS_OFF } from "../lib/productsOff";
+import { PRODUCTS_OFF, THC_OFF } from "../lib/productsOff";
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,
@@ -12,7 +12,10 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "A family-owned beverage company built along Route 66 in Tulsa, Oklahoma. Hemp-derived Delta-9 THC seltzers made in-house, full-panel tested, and crafted in the American heartland.",
+          // No THC (lib/productsOff.ts): THC-free description.
+          THC_OFF
+            ? "A family-owned beverage company built along Route 66 in Tulsa, Oklahoma. Crafted beverages made in-house, full-panel tested, and crafted in the American heartland."
+            : "A family-owned beverage company built along Route 66 in Tulsa, Oklahoma. Hemp-derived Delta-9 THC seltzers made in-house, full-panel tested, and crafted in the American heartland.",
       },
     ],
     links: [
@@ -109,6 +112,8 @@ function AboutPage() {
         {/* wrapping layout context changed.                                  */}
         <section className="a-cans">
           <div className="container">
+            {/* No THC (lib/productsOff.ts): no can strip. */}
+            {!THC_OFF && (
             <div className="a-cans-scroll">
               <div className="a-cans-track">
                 {ABOUT_CANS.map((c) => (
@@ -136,12 +141,14 @@ function AboutPage() {
                 ))}
               </div>
             </div>
+            )}
             <div className="a-build-pillars">
               <div className="a-build-pillar">
                 <div className="a-build-pillar-title">Simple Ingredients, Real Flavor</div>
                 <p className="a-build-pillar-body">
-                  Simple ingredients flavors and natural ingredients ensure a delicious
-                  experience without any weedy aftertastes.
+                  {THC_OFF
+                    ? "Simple ingredients flavors and natural ingredients ensure a delicious experience without any off-putting aftertastes."
+                    : "Simple ingredients flavors and natural ingredients ensure a delicious experience without any weedy aftertastes."}
                 </p>
               </div>
               <div className="a-build-pillar">
@@ -154,8 +161,10 @@ function AboutPage() {
               <div className="a-build-pillar">
                 <div className="a-build-pillar-title">Full-Panel Testing</div>
                 <p className="a-build-pillar-body">
-                  Every batch is third-party tested for cannabinoid content and contaminants.
-                  Every COA is published and easy to access from our website.
+                  {/* No THC (lib/productsOff.ts): COAs are not linked, so no COA line. */}
+                  {THC_OFF
+                    ? "Every batch is third-party tested for cannabinoid content and contaminants."
+                    : "Every batch is third-party tested for cannabinoid content and contaminants. Every COA is published and easy to access from our website."}
                 </p>
               </div>
             </div>

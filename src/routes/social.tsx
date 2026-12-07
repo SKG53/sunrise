@@ -1,9 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { THC_OFF, productsOffHref } from "../lib/productsOff";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import "./social.css";
 
 export const Route = createFileRoute("/social")({
+  // No THC (lib/productsOff.ts): this page sends visitors home.
+  beforeLoad: ({ location }) => {
+    if (THC_OFF) throw redirect({ href: productsOffHref(location.searchStr), statusCode: 302 });
+  },
   component: SocialPage,
   head: () => ({
     meta: [

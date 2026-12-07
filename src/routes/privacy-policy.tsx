@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import "./privacy-policy.css";
+import { THC_OFF } from "../lib/productsOff";
 
 export const Route = createFileRoute("/privacy-policy")({
   component: PrivacyPolicyPage,
@@ -262,8 +263,10 @@ function PrivacyPolicyPage() {
                   <li>
                     <strong>Age Verification and Compliance.</strong> To
                     verify your age at the point of entry, at checkout, and at
-                    delivery, and to comply with applicable hemp, cannabis,
-                    and consumer-protection laws.
+                    {/* No THC (lib/productsOff.ts) */}
+                    {THC_OFF
+                      ? "delivery, and to comply with applicable hemp and consumer-protection laws."
+                      : "delivery, and to comply with applicable hemp, cannabis, and consumer-protection laws."}
                   </li>
                   <li>
                     <strong>Marketing and Advertising.</strong> To send

@@ -1,6 +1,7 @@
 // Simple event signup page — collects name, email, phone and pushes the
 // attendee into HubSpot via /api/public/event-signup.
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
+import { PRODUCTS_OFF, THC_OFF, productsOffHref } from '../lib/productsOff'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { SiteHeader } from '../components/SiteHeader'
@@ -16,7 +17,6 @@ import {
   getBasePx,
 } from '../lib/sunrise-components'
 import './contact.css'
-import { PRODUCTS_OFF } from "../lib/productsOff"
 
 const EVENT_NAME = 'SUNRISE Event'
 
@@ -74,6 +74,10 @@ const TIERS: { tier: TierKey; flavors: Flavor[] }[] = [
 ]
 
 export const Route = createFileRoute('/event-signup')({
+  // No THC (lib/productsOff.ts): this page sends visitors home.
+  beforeLoad: ({ location }) => {
+    if (THC_OFF) throw redirect({ href: productsOffHref(location.searchStr), statusCode: 302 });
+  },
   component: EventSignupPage,
   head: () => ({
     meta: [

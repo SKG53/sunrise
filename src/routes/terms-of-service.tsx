@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import "./terms-of-service.css";
+import { THC_OFF } from "../lib/productsOff";
 
 export const Route = createFileRoute("/terms-of-service")({
   component: TermsOfServicePage,
@@ -107,12 +108,10 @@ function TermsOfServicePage() {
 
                 <h3 className="tos-policy-heading">1. Hemp-Derived Product Acknowledgment</h3>
                 <p>
-                  The products displayed and available for sale on this
-                  website (1) are hemp-derived cannabinoid products that
-                  comply with the federal legal limit of less than 0.3%
-                  Delta-9 tetrahydrocannabinol (THC) by dry weight, in
-                  accordance with the Agriculture Improvement Act of 2018
-                  ("2018 Farm Bill"); (2) do not claim to diagnose, treat,
+                  {/* No THC (lib/productsOff.ts): THC-free product statement. */}
+                  {THC_OFF
+                    ? 'The products displayed and available for sale on this website (1) are hemp-derived cannabinoid products that comply with applicable federal law, including the Agriculture Improvement Act of 2018 ("2018 Farm Bill"); (2)'
+                    : 'The products displayed and available for sale on this website (1) are hemp-derived cannabinoid products that comply with the federal legal limit of less than 0.3% Delta-9 tetrahydrocannabinol (THC) by dry weight, in accordance with the Agriculture Improvement Act of 2018 ("2018 Farm Bill"); (2)'}{" "} do not claim to diagnose, treat,
                   mitigate, cure, or prevent any disease; and (3) have not
                   been evaluated or approved by the United States Food and
                   Drug Administration (FDA) for safety, efficacy,
@@ -126,22 +125,28 @@ function TermsOfServicePage() {
                     the purchase, possession, and consumption of hemp-derived
                     cannabinoid products in your jurisdiction.
                   </li>
+                  {/* No THC (lib/productsOff.ts): no THC effects statement. */}
+                  {!THC_OFF && (
                   <li>
                     Hemp-derived Delta-9 THC is an intoxicating substance.
                     Effects vary by individual, dosage, and a number of
                     personal factors. Onset may be delayed for thirty (30)
                     minutes or longer, and effects may last several hours.
                   </li>
+                  )}
                   <li>
                     You will not operate a vehicle, heavy machinery, or any
                     equipment requiring full attention while consuming or
                     under the influence of our products.
                   </li>
+                  {/* No THC (lib/productsOff.ts): no drug-test statement. */}
+                  {!THC_OFF && (
                   <li>
                     Our products may cause a positive result on a drug test.
                     SUNRISE Beverage is not responsible for any consequence
                     resulting from a drug test.
                   </li>
+                  )}
                   <li>
                     You will not consume our products if you are pregnant,
                     nursing, taking prescription medications, or have a

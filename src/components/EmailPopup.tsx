@@ -19,6 +19,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { isEmailVisitor, readUtms } from "../lib/utms";
 import { setIdentityEmail } from "../lib/identity";
 import { renderWordmark } from "../lib/sunrise-components";
+import { THC_OFF } from "../lib/productsOff";
 import "./SalePopup.css";
 import "./EmailPopup.css";
 
@@ -57,7 +58,8 @@ export function EmailPopup() {
       if (onNoPopupPath()) return false;
       try {
         if (sessionStorage.getItem(SEEN_KEY) === "true") return false;
-        if (sessionStorage.getItem(AGE_KEY) !== "true") return false;
+        // No THC (lib/productsOff.ts): no age gate to wait for.
+        if (!THC_OFF && sessionStorage.getItem(AGE_KEY) !== "true") return false;
         if (isEmailVisitor()) return false;
       } catch {
         return false;

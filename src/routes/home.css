@@ -1188,3 +1188,22 @@
 .s03-card.is-static .s03-card-link { cursor: default; }
 .s06-card.is-static { cursor: default; }
 .s06-card.is-static:hover { transform: none; }
+
+/* No THC (lib/productsOff.ts, founder Dec 7 2026). What's Inside: the SUNRISE
+   sun sits where the can was, square, sized to the can's width. Story block:
+   no can photos, so the copy runs alone, centred. */
+.s04-sun {
+  width: 100%;
+  max-width: calc(var(--base) * 5.2);
+  height: auto;
+  display: block;
+}
+.s07-layout.is-no-cans {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+}
+.s07-layout.is-no-cans .s07-copy { align-items: center; max-width: 40ch; }
+@media (max-width: 768px) {
+  .s04-sun { max-width: calc(var(--base) * 4.2); }
+}

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import "./refund-policy.css";
+import { THC_OFF } from "../lib/productsOff";
 
 export const Route = createFileRoute("/refund-policy")({
   component: RefundPolicyPage,
@@ -153,8 +154,10 @@ function RefundPolicyPage() {
 
                 <h3 className="rp-policy-heading">Purchased from a retailer</h3>
                 <p>
-                  If you bought SUNRISE at a store, gas station, dispensary,
-                  or any other third-party retailer, return and refund
+                  {/* No THC (lib/productsOff.ts) */}
+                  {THC_OFF
+                    ? "If you bought SUNRISE at a store, gas station, or any other third-party retailer,"
+                    : "If you bought SUNRISE at a store, gas station, dispensary, or any other third-party retailer,"} return and refund
                   decisions are handled by that retailer under their own
                   policy. We are not able to process complaints for purchases
                   made outside{" "}

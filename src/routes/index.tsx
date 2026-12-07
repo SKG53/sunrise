@@ -6,7 +6,8 @@ import { S07Map } from "../components/S07Map";
 import { FreeSampleSection } from "../components/FreeSampleSection";
 import { activeSale } from "../lib/sale";
 import { FederalLine } from "../components/FederalLine";
-import { PRODUCTS_OFF } from "../lib/productsOff";
+import { PRODUCTS_OFF, THC_OFF } from "../lib/productsOff";
+import { MinorCannabinoidCards } from "../components/MinorCannabinoidCards";
 import {
   renderWordmark,
   render5mgLockup,
@@ -28,12 +29,18 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Hemp-infused Delta-9 THC seltzers in delicious fruit-forward flavors. Alcohol-free, made with simple ingredients - refresh the way the world drinks.",
+          // No THC (lib/productsOff.ts): THC-free description.
+          THC_OFF
+            ? "Crafted beverages in delicious fruit-forward flavors. Alcohol-free, made with simple ingredients - refresh the way the world drinks."
+            : "Hemp-infused Delta-9 THC seltzers in delicious fruit-forward flavors. Alcohol-free, made with simple ingredients - refresh the way the world drinks.",
       },
       {
         property: "og:description",
         content:
-          "Hemp-infused Delta-9 THC seltzers in delicious fruit-forward flavors. Alcohol-free, made with simple ingredients - refresh the way the world drinks.",
+          // No THC (lib/productsOff.ts): THC-free description.
+          THC_OFF
+            ? "Crafted beverages in delicious fruit-forward flavors. Alcohol-free, made with simple ingredients - refresh the way the world drinks."
+            : "Hemp-infused Delta-9 THC seltzers in delicious fruit-forward flavors. Alcohol-free, made with simple ingredients - refresh the way the world drinks.",
       },
     ],
     links: [
@@ -390,6 +397,9 @@ function HomePage() {
             block and the manifesto (components/FederalLine.tsx). */}
         <FederalLine />
 
+        {/* No THC (lib/productsOff.ts): the can cards and dose cards are
+            replaced by the CBG + CBN cards. */}
+        {THC_OFF ? <MinorCannabinoidCards /> : (<>
         {/* ── 03 · PRODUCT INTRO ────────────────────────────────────────── */}
         {/* Centered copy inside the container, followed by a 4-up grid of   */}
         {/* PD-style tier cards. One card per potency tier (5/10/30/60), each */}
@@ -589,6 +599,8 @@ function HomePage() {
           </div>
         </section>
 
+        </>)}
+
         {/* ── 04b · FREE SAMPLES ────────────────────────────────────────── */}
         {/* Reusable WEBFREECAN section (components/FreeSampleSection.tsx). */}
         {!PRODUCTS_OFF && <FreeSampleSection />}
@@ -596,10 +608,18 @@ function HomePage() {
         {/* ── 05 · WHAT'S INSIDE ────────────────────────────────────────── */}
         <section id="whats-inside" className="s04-whats-inside">
           <div className="container">
+            {/* No THC (lib/productsOff.ts; founder Dec 7): "What's inside each can
+                should just become what's inside? You can put that in yellow." */}
+            {THC_OFF ? (
+            <h2 className="s04-headline">
+              <span className="accent">What's Inside?</span>
+            </h2>
+            ) : (
             <h2 className="s04-headline">
               What's Inside<br />
               <span className="accent">Each can?</span>
             </h2>
+            )}
             <div className="s04-trifecta">
               <div className="s04-col s04-col-left">
                 <div className={`s04-ing${openIng === "water" ? " s04-ing--open" : ""}`}>
@@ -631,6 +651,18 @@ function HomePage() {
                 </div>
               </div>
               <div className="s04-center">
+                {/* No THC (lib/productsOff.ts): the SUNRISE sun in place of the can. */}
+                {THC_OFF ? (
+                <img
+                  className="s04-sun"
+                  src="/images/brand/sunrise-icon-gradient-640.webp"
+                  alt="SUNRISE sun"
+                  width="640"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                />
+                ) : (
                 <img
                   className="s04-can"
                   src="/images/cans/10mg-lemonade.webp"
@@ -640,6 +672,7 @@ function HomePage() {
                   loading="lazy"
                   decoding="async"
                 />
+                )}
               </div>
               <div className="s04-col s04-col-right">
                 <div className={`s04-ing${openIng === "hemp" ? " s04-ing--open" : ""}`}>
@@ -678,7 +711,9 @@ function HomePage() {
         {/* ── 06 · STORY TEASER ─────────────────────────────────────────── */}
         <section className="s07-story">
           <div className="container">
-            <div className="s07-layout">
+            <div className={"s07-layout" + (THC_OFF ? " is-no-cans" : "")}>
+              {/* No THC (lib/productsOff.ts): no can photos. */}
+              {!THC_OFF && (
               <div className="s07-cans" aria-hidden="true">
                 <img
                   className="s07-can s07-can-lg"
@@ -711,6 +746,7 @@ function HomePage() {
                   loading="lazy"
                 />
               </div>
+              )}
               <div className="s07-copy">
                 <h2 className="s07-headline">
                   Drinks<br />Designed to deliver.
@@ -754,6 +790,8 @@ function HomePage() {
         {/* SKU-specific questions (dose, onset, variants, COAs) stay on    */}
         {/* Product Detail. Visual pattern mirrors .pd-faq so the two feel  */}
         {/* like family.                                                     */}
+        {/* No THC (lib/productsOff.ts): no FAQ block (FAQ page is offline). */}
+        {!THC_OFF && (
         <section className="s10-faq">
           <div className="container">
             <div className="s10-faq-head">
@@ -779,6 +817,7 @@ function HomePage() {
             </div>
           </div>
         </section>
+        )}
 
       </main>
 
