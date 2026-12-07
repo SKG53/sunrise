@@ -75,6 +75,16 @@ import {
 import { CartSaleUpsell } from "./CartSaleUpsell";
 import { SaleTitle } from "./SaleFireworks";
 import { Fireworks } from "./AnnouncementBar";
+
+/** Dec 7 2026 (founder): "You can remove the cyber week extended sale element
+ *  from the cart too. The meters can stay, but the other things can go."
+ *  false hides the sale card ("Cyber Week Extended Sale" title, 30% off +
+ *  FREE 4-PACK, In your cart), the "FREE 4-pack added!" message, the
+ *  "Add 1 more 4-pack" nudge / sale upsell and the empty-cart sale line, and
+ *  the totals row reads "30% off" instead of the sale's name. The free-shipping
+ *  bar, the free 4-pack bar and the free 4-pack lines themselves stay.
+ *  true brings it all back. */
+const SHOW_SALE_EXTRAS = false;
 import { render10mgLockup } from "@/lib/sunrise-components";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -830,7 +840,7 @@ export function CartDrawer() {
 
         <div className="cart-scroll" ref={scrollRef}>
           <div className="cart-main" ref={mainRef}>
-          {megaToast && (
+          {SHOW_SALE_EXTRAS && megaToast && (
             <div className="cart-mega-toast" role="status">
               <p>{megaToast}</p>
               <button type="button" className="cart-mega-toast-x" onClick={dismissMegaToast} aria-label="Dismiss">
@@ -898,7 +908,7 @@ export function CartDrawer() {
               </div>
               {megaOn && megaBar}
               {dealBlock}
-              {!megaOn && saleCard}
+              {SHOW_SALE_EXTRAS && !megaOn && saleCard}
             </div>
           )}
 
@@ -912,7 +922,7 @@ export function CartDrawer() {
                     Your deal, <strong>{rule.label}</strong>, is saved and applies automatically.
                   </p>
                 )}
-                {sale && (
+                {SHOW_SALE_EXTRAS && sale && (
                   <p className="cart-empty-sub">
                     <strong>
                       {sale.pctAll}% off {SALE_ALL_LABEL}
@@ -931,7 +941,7 @@ export function CartDrawer() {
                 {giftItems.map(renderGift)}
               </ul>
             )}
-            {megaOn && items.length > 0 && saleCard && <div className="cart-sale-after">{saleCard}</div>}
+            {SHOW_SALE_EXTRAS && megaOn && items.length > 0 && saleCard && <div className="cart-sale-after">{saleCard}</div>}
             {below > 0 && (
               <div className="cart-more">
                 <span className="cart-more-fade" aria-hidden="true" />
@@ -1007,13 +1017,15 @@ export function CartDrawer() {
               {sale && (
                 <div className={`cart-row cart-code${savings > 0 ? " is-applied" : ""}`}>
                   <span className="cart-code-text">
-                    {sale.name}
+                    {SHOW_SALE_EXTRAS ? sale.name : `${sale.pctAll}% off`}
                     {savings === 0 && <span className="cart-code-hint"> · applies to 30mg + 60mg drinks automatically</span>}
                   </span>
                   {savings > 0 && <span>−{money(savings)}</span>}
                 </div>
               )}
-              {megaOn
+              {!SHOW_SALE_EXTRAS
+                ? null
+                : megaOn
                 ? megaNudge
                 : sale && <CartSaleUpsell sale={sale} items={items} busy={busy} onAdd={(it) => addItem(it, { open: true })} />}
               <div className="cart-total">
