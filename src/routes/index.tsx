@@ -257,10 +257,30 @@ function HomePage() {
           }
         }
       }
-      if (lockup5Ref.current)  lockup5Ref.current.innerHTML  = render5mgLockup(lockupBase,  "#FEFBE0");
-      if (lockup10Ref.current) lockup10Ref.current.innerHTML = render10mgLockup(lockupBase, "#FEFBE0");
-      if (lockup30Ref.current) lockup30Ref.current.innerHTML = render30mgLockup(lockupBase, "#FEFBE0");
-      if (lockup60Ref.current) lockup60Ref.current.innerHTML = render60mgLockup(lockupBase, "#FEFBE0");
+      // S06 tier cards: paint at the standard size, then, if any lockup is
+      // wider than its card (two-across on phones, "30"/"60" are the widest),
+      // shrink all four by the same factor so they stay on one line and match.
+      const s06 = [
+        [lockup5Ref, render5mgLockup],
+        [lockup10Ref, render10mgLockup],
+        [lockup30Ref, render30mgLockup],
+        [lockup60Ref, render60mgLockup],
+      ] as const;
+      const paintS06 = (size: number) =>
+        s06.forEach(([ref, render]) => {
+          if (ref.current) ref.current.innerHTML = render(size, "#FEFBE0");
+        });
+      paintS06(lockupBase);
+      let fit = 1;
+      s06.forEach(([ref]) => {
+        const slot = ref.current;
+        const lockup = slot?.firstElementChild as HTMLElement | null;
+        if (!slot || !lockup) return;
+        const avail = slot.clientWidth;
+        const natural = lockup.getBoundingClientRect().width;
+        if (avail > 0 && natural > avail) fit = Math.min(fit, avail / natural);
+      });
+      if (fit < 1) paintS06(Math.floor(lockupBase * fit * 0.98 * 10) / 10);
       // S03 card lockups — paint the tier badge + (when present) the
       // cannabinoid right-strip for every visible card. The order here must
       // match the JSX render order downstream so refs[i] aligns to card[i].

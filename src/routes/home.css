@@ -599,6 +599,12 @@
   white-space: nowrap;
 }
 .s06-lockup-slot { line-height: 0; }
+/* Number + MG/THC stack never splits onto two lines (index.tsx shrinks the
+   lockup to fit narrow phone cards instead). */
+.s06-lockup-slot > span { white-space: nowrap; }
+/* Let the grid track stay its normal width (a nowrap lockup would otherwise
+   stretch the card past its column before index.tsx can shrink it). */
+.s06-card { min-width: 0; }
 .s06-card-meta {
   margin-top: calc(var(--base) * 0.5);
   display: flex;
