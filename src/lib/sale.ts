@@ -41,13 +41,16 @@
 import { tierOf } from "./deals";
 import { PRODUCTS_OFF, productsOffHref } from "./productsOff";
 
-export const SALE_ENABLED = true;
+// Dec 8 2026 (SAVOR SUNRISE store): off. The 30% codes cover the 30mg + 60mg
+// seltzers only; with the sale on, the cart would put them on every SAVOR
+// SUNRISE cart. (Nothing on the site showed the sale since Dec 7.)
+export const SALE_ENABLED = false;
 
 /** BLACK FRIDAY MEGA SALE (lib/megaSale.ts): a FREE 4-pack for every $100 of
  *  30mg + 60mg after the 30% OFF. Manual flag only (founder flips it Monday
  *  night). false = no Mega messaging, and gifts come out of every cart with
  *  a notice. Publish this flip BEFORE drafting the FREE 4-Pack in Shopify. */
-export const MEGA_SALE_ENABLED = true;
+export const MEGA_SALE_ENABLED = false; // Dec 8 2026: off with the sale (gifts are seltzer 4-packs).
 
 export type SaleChannel = "site" | "klaviyo" | "brevo";
 export type SalePair = { all: string; ten: string };

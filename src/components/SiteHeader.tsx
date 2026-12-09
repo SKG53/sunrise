@@ -7,14 +7,15 @@
 import { useEffect, useRef, useState } from "react";
 import { renderWordmark, getBasePx } from "../lib/sunrise-components";
 import { CartDrawer } from "./CartDrawer";
-import { PRODUCTS_OFF, THC_OFF } from "../lib/productsOff";
+import { PRODUCTS_OFF, STORE_ON, THC_OFF } from "../lib/productsOff";
 
 type NavKey = "home" | "products" | "about" | "find" | "faq" | "wholesale" | "contact";
 
 const NAV_LINKS: { key: NavKey; href: string; label: string }[] = [
   { key: "home",      href: "/",          label: "Home" },
-  // Products off (lib/productsOff.ts): no Products link.
-  ...(PRODUCTS_OFF ? [] : [{ key: "products" as NavKey, href: "/products", label: "Products" }]),
+  // Products off (lib/productsOff.ts): no Products link, unless the SAVOR
+  // SUNRISE store is on (STORE_ON).
+  ...(PRODUCTS_OFF && !STORE_ON ? [] : [{ key: "products" as NavKey, href: "/products", label: "Products" }]),
   { key: "about",     href: "/about",     label: "About" },
   { key: "find",      href: "/find",      label: "Find" },
   { key: "wholesale", href: "/wholesale", label: "Wholesale" },
@@ -87,8 +88,9 @@ export function SiteHeader({ activeNav }: { activeNav?: NavKey }) {
             className="nav-cta solid"
           ><span className="no-transform">COAs</span></a>
           )}
-          {/* Products off (lib/productsOff.ts): no cart. */}
-          {!PRODUCTS_OFF && <CartDrawer />}
+          {/* Products off (lib/productsOff.ts): no cart, unless the SAVOR
+              SUNRISE store is on (STORE_ON). */}
+          {(!PRODUCTS_OFF || STORE_ON) && <CartDrawer />}
           <button
             type="button"
             className="nav-hamburger"

@@ -916,7 +916,8 @@ export function CartDrawer() {
             {items.length === 0 ? (
               <div className="cart-empty">
                 <p className="cart-empty-title">Your cart is empty</p>
-                <p className="cart-empty-sub">Pick a flavor - start with our seltzers.</p>
+                {/* SAVOR SUNRISE store (Dec 8 2026): "drinks", not "seltzers". */}
+                <p className="cart-empty-sub">Pick a flavor - start with our drinks.</p>
                 {rule && (
                   <p className="cart-empty-sub">
                     Your deal, <strong>{rule.label}</strong>, is saved and applies automatically.

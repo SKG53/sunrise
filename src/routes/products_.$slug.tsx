@@ -7,7 +7,14 @@
 // → 05 Others in Tier → 04 Ingredients → 07 FAQ → 08 PtP band → Footer
 
 import { createFileRoute, notFound, Link, redirect } from "@tanstack/react-router";
-import { PRODUCTS_OFF, productsOffHref } from "@/lib/productsOff";
+import { PRODUCTS_OFF, STORE_ON, productsOffHref } from "@/lib/productsOff";
+import { StoreProductPage } from "../components/store/StoreProductPage";
+import { StoreMerchPage } from "../components/store/StoreMerchPage";
+import { ogImage, merchImage, merchTitle, pageTitle } from "../lib/newLines";
+import { SITE_URL, storeDrink, storeMerch } from "../lib/store";
+
+/** SAVOR SUNRISE store (STORE_ON, lib/store.ts): its 8 product pages live here. */
+const isStoreSlug = (slug: string) => PRODUCTS_OFF && STORE_ON && (!!storeDrink(slug) || !!storeMerch(slug));
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
@@ -293,12 +300,16 @@ function getFaqsForProduct(p: Product): Array<{ q: string; a: string }> {
 
 // ── ROUTE ────────────────────────────────────────────────────────────────
 export const Route = createFileRoute("/products_/$slug")({
-  // Products off (lib/productsOff.ts): every product page sends visitors home.
-  beforeLoad: ({ location }) => {
-    if (PRODUCTS_OFF) throw redirect({ href: productsOffHref(location.searchStr), statusCode: 302 });
+  // Products off (lib/productsOff.ts): every seltzer page sends visitors home.
+  // The SAVOR SUNRISE store pages (STORE_ON) stay open.
+  beforeLoad: ({ location, params }) => {
+    if (PRODUCTS_OFF && !isStoreSlug(params.slug)) throw redirect({ href: productsOffHref(location.searchStr), statusCode: 302 });
   },
-  component: ProductDetailPage,
+  component: ProductPageRouter,
   loader: async ({ params }) => {
+    if (isStoreSlug(params.slug)) {
+      return { product: undefined as unknown as Product, offer: null, storeSlug: params.slug as string | null };
+    }
     // HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — non-live slugs return 404
     // Reverse: flip SHOW_NON_LIVE_PRODUCTS to true to lift the guard.
     if (!SHOW_NON_LIVE_PRODUCTS && !LIVE_SLUGS.has(params.slug)) {
@@ -359,9 +370,29 @@ export const Route = createFileRoute("/products_/$slug")({
         // best-effort — leave offer null; the Product block is simply omitted
       }
     }
-    return { product, offer };
+    return { product, offer, storeSlug: null as string | null };
   },
   head: ({ loaderData }) => {
+    if (loaderData?.storeSlug) {
+      const slug = loaderData.storeSlug;
+      const d = storeDrink(slug);
+      const m = storeMerch(slug);
+      const title = d ? pageTitle(d) : m ? merchTitle(m) : "Savor Sunrise";
+      const description = d ? d.flavor.blurb : m ? m.item.blurb(m.mark) : "";
+      const image = d ? ogImage(d) : m ? merchImage(m.slug) : "";
+      const url = `${SITE_URL}/products/${slug}`;
+      return {
+        meta: [
+          { title },
+          { name: "description", content: description },
+          { property: "og:title", content: title },
+          { property: "og:description", content: description },
+          { property: "og:url", content: url },
+          { property: "og:image", content: `${SITE_URL}${image}` },
+        ],
+        links: [{ rel: "canonical", href: url }],
+      };
+    }
     const p = loaderData?.product;
     if (!p) {
       return {
@@ -386,6 +417,18 @@ export const Route = createFileRoute("/products_/$slug")({
 });
 
 // ── COMPONENT ────────────────────────────────────────────────────────────
+/** SAVOR SUNRISE store page when the slug is one of its products, else the
+ *  seltzer page (only reachable while PRODUCTS_OFF is false). */
+function ProductPageRouter() {
+  const { storeSlug } = Route.useLoaderData();
+  if (storeSlug) {
+    const m = storeMerch(storeSlug);
+    if (m) return <StoreMerchPage key={storeSlug} page={m} />;
+    return <StoreProductPage key={storeSlug} page={storeDrink(storeSlug)!} />;
+  }
+  return <ProductDetailPage />;
+}
+
 function ProductDetailPage() {
   const { product, offer } = Route.useLoaderData();
   const lockupRef = useRef<HTMLDivElement>(null);

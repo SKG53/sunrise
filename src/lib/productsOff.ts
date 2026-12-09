@@ -43,3 +43,14 @@ export const productsOffHref = (searchStr = "") => `/${searchStr}`;
 //   sitemap: no /faq
 // false brings every one of these back exactly as it was.
 export const THC_OFF = true;
+
+// SAVOR SUNRISE STORE (founder, Dec 8 2026): with the seltzers off
+// (PRODUCTS_OFF) and THC off (THC_OFF), the site sells only the SAVOR SUNRISE
+// products (Energy, Tea, Kava, merch; lib/store.ts). true turns on only these:
+//   header: Products link + cart (SiteHeader.tsx)
+//   footer: Shop column lists the store (SiteFooter.tsx)
+//   /products and /products/<slug>: the SAVOR SUNRISE pages (routes/products*.tsx);
+//     the seltzer pages and their links stay off while PRODUCTS_OFF
+//   sitemap: those pages
+// false puts the site back exactly as it was on Dec 7 (nothing to buy).
+export const STORE_ON = true;

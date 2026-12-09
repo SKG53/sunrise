@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { renderWordmark, getBasePx } from "../lib/sunrise-components";
 import { readUtms } from "../lib/utms";
 import { setIdentityEmail } from "../lib/identity";
-import { PRODUCTS_OFF, THC_OFF } from "../lib/productsOff";
+import { PRODUCTS_OFF, STORE_ON, THC_OFF } from "../lib/productsOff";
 
 // ── ACTIVE POTENCY CLEANUP FLAG ───────────────────────────────────────
 // 2026-05-08: When false, hides Shop column links to non-live tiers (5mg
@@ -13,7 +13,9 @@ import { PRODUCTS_OFF, THC_OFF } from "../lib/productsOff";
 // docs/active-potency-cleanup-2026-05-08.md.
 const SHOW_NON_LIVE_PRODUCTS = false;
 
-export function SiteFooter() {
+/** `caution`: a SAVOR SUNRISE drink page's "Consume Responsibly" text
+ *  (CAUTION in lib/newLines.ts), shown in the footer's disclaimer block. */
+export function SiteFooter({ caution }: { caution?: string } = {}) {
   const wmRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -120,6 +122,12 @@ export function SiteFooter() {
           <div className="footer-col">
             <div className="footer-col-label">Shop</div>
             <ul>
+              {/* SAVOR SUNRISE store (STORE_ON): the store's pages. */}
+              {STORE_ON && <li><a href="/products">All Products</a></li>}
+              {STORE_ON && <li><a href="/products#energy">Energy</a></li>}
+              {STORE_ON && <li><a href="/products#tea">Tea</a></li>}
+              {STORE_ON && <li><a href="/products#kava">Kava</a></li>}
+              {STORE_ON && <li><a href="/products#merch">Merchandise</a></li>}
               {/* Products off (lib/productsOff.ts): only Find Near You stays. */}
               {!PRODUCTS_OFF && <li><a href="/products">All Products</a></li>}
               {/* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — flag-gated */}
@@ -192,6 +200,16 @@ export function SiteFooter() {
           <div className="footer-disclaimer-inner">
             <div className="footer-disclaimer-heading">Consume Responsibly</div>
             Hemp-derived Delta-9 THC products. For adults 21 and over. Do not drive or operate machinery after consumption. Keep out of reach of children and pets. These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Contains hemp-derived cannabinoids. Compliant with the 2018 Farm Bill.
+          </div>
+        </div>
+        )}
+
+        {/* SAVOR SUNRISE drink pages: that line's caution. */}
+        {caution && (
+        <div className="footer-disclaimer">
+          <div className="footer-disclaimer-inner">
+            <div className="footer-disclaimer-heading">Consume Responsibly</div>
+            {caution}
           </div>
         </div>
         )}

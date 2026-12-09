@@ -8,7 +8,36 @@
 
 export type WordmarkMode = "gradient" | "cream" | "dark";
 
+// savorsunrise.com (founder, Dec 8 2026): every SUNRISE wordmark on this site
+// is the SAVOR SUNRISE mark ("SAVOR" over "SUNRISE"), per the one-mark-per-site
+// plan. renderWordmark() now draws that lockup; the plain wordmark is still
+// available as renderSunriseWordmark(). The lockup is live text, like the
+// wordmark, so it stays sharp and takes the same gradient / cream / dark modes.
+//
+// Proportions measured from the SAVOR SUNRISE mark
+// (public/images/newlines/marks/savor-sunrise-mark-960.webp): SAVOR cap height
+// 0.58 of SUNRISE's, width 0.40 of SUNRISE's letters, gap 0.25 of SUNRISE's
+// cap height, centred over SUNRISE (the ™ hangs to the right). Weight 600.
+// SUNRISE keeps exactly its old size; SAVOR sits on top.
 export function renderWordmark(base: number, mode: WordmarkMode = "gradient"): string {
+  const f1 = base * 0.574;
+  const wordStyle =
+    mode === "gradient"
+      ? "background: linear-gradient(90deg, #4F308D, #822665, #94264B, #BF252D, #CC382C, #DC531F, #E76B37); " +
+        "-webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+      : mode === "cream"
+        ? "color: #FEFBE0;"
+        : "color: #1A1A1A;";
+  return (
+    `<span style="display: inline-block; vertical-align: top; line-height: 0; text-align: left" aria-label="Savor Sunrise" role="img">` +
+    `<span style="display: block; width: max-content; margin-left: ${base * 1.583}px; font-family: Montserrat, sans-serif; font-size: ${f1}px; font-weight: 600; letter-spacing: ${f1 * 0.023}px; text-transform: uppercase; line-height: 1; white-space: nowrap; ${wordStyle}">SAVOR</span>` +
+    `<span style="display: block; margin-top: ${base * -0.059}px; white-space: nowrap; line-height: 0">${renderSunriseWordmark(base, mode)}</span>` +
+    `</span>`
+  );
+}
+
+/** The plain SUNRISE™ wordmark. */
+export function renderSunriseWordmark(base: number, mode: WordmarkMode = "gradient"): string {
   const tm_size = base * 0.375;
   const spacing = base * 0.125;
   const tm_gap = base * -0.104;

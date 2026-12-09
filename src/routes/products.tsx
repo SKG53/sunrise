@@ -1,5 +1,11 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { PRODUCTS_OFF, productsOffHref } from "@/lib/productsOff";
+import { PRODUCTS_OFF, STORE_ON, productsOffHref } from "@/lib/productsOff";
+import { StorePicker } from "../components/store/StorePicker";
+import { SITE_URL, STORE_MARK } from "../lib/store";
+
+/** SAVOR SUNRISE store (STORE_ON, lib/store.ts): while the seltzers are off,
+ *  /products is the store's Products page. */
+const STORE_PAGE = PRODUCTS_OFF && STORE_ON;
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import { SiteHeader } from "../components/SiteHeader";
@@ -25,12 +31,21 @@ import { useShopifyProduct } from "@/hooks/useShopifyProduct";
 import "./products.css";
 
 export const Route = createFileRoute("/products")({
-  // Products off (lib/productsOff.ts): the page sends visitors home.
+  // Products off (lib/productsOff.ts): the page sends visitors home, unless
+  // the SAVOR SUNRISE store is on (then it is the store's Products page).
   beforeLoad: ({ location }) => {
-    if (PRODUCTS_OFF) throw redirect({ href: productsOffHref(location.searchStr), statusCode: 302 });
+    if (PRODUCTS_OFF && !STORE_ON) throw redirect({ href: productsOffHref(location.searchStr), statusCode: 302 });
   },
-  component: ProductsPage,
-  head: () => ({
+  component: STORE_PAGE ? StoreProductsPage : ProductsPage,
+  head: () => STORE_PAGE ? ({
+    meta: [
+      { title: `Products · ${STORE_MARK.name}` },
+      { name: "description", content: "Savor Sunrise: Energy, Tea and Kava drinks, plus tees and hoodies." },
+      { property: "og:title", content: `Products · ${STORE_MARK.name}` },
+      { property: "og:url", content: `${SITE_URL}/products` },
+    ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/products` }],
+  }) : ({
     meta: [
       { title: "Products · SUNRISE" },
       {
@@ -47,6 +62,18 @@ export const Route = createFileRoute("/products")({
     ],
   }),
 });
+
+function StoreProductsPage() {
+  return (
+    <div className="nl-pick sr-store">
+      <SiteHeader activeNav="products" />
+      <main>
+        <StorePicker />
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
 
 // ── ACTIVE POTENCY CLEANUP FLAG ───────────────────────────────────────
 // 2026-05-08: When false, hides non-live SKUs (5mg tier, 30mg tier,

@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { LIVE_SLUGS } from "../lib/liveProducts";
-import { PRODUCTS_OFF, THC_OFF } from "../lib/productsOff";
+import { PRODUCTS_OFF, STORE_ON, THC_OFF } from "../lib/productsOff";
+import { STORE_DRINKS, STORE_MERCH } from "../lib/store";
 
 const BASE_URL = "https://www.savorsunrise.com";
 
@@ -35,7 +36,17 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         // Products off (lib/productsOff.ts): no /products or product pages.
-        const entries: SitemapEntry[] = PRODUCTS_OFF
+        // SAVOR SUNRISE store (STORE_ON): /products and its pages.
+        const entries: SitemapEntry[] = PRODUCTS_OFF && STORE_ON
+          ? [
+              ...STATIC_ENTRIES.filter((e) => !(THC_OFF && e.path === "/faq")),
+              ...[...STORE_DRINKS, ...STORE_MERCH].map((p) => ({
+                path: `/products/${p.slug}`,
+                changefreq: "weekly" as const,
+                priority: "0.8",
+              })),
+            ]
+          : PRODUCTS_OFF
           ? STATIC_ENTRIES.filter((e) => e.path !== "/products" && !(THC_OFF && e.path === "/faq"))
           : [
           ...STATIC_ENTRIES,
