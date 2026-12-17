@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "run_id": "01a28597-1d6e-7536-aeef-f2d2c44c6a6f",
+  "refreshed_at": "2026-12-17T20:03:34.325829316Z",
+  "nudged_at": "2026-12-17T19:30:28.366Z",
+  "period": "Dec 10 – Dec 17, 2026",
+  "window": {
+    "from": "2026-12-10",
+    "to": "2026-12-17",
+    "visits": 446
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "pin-add-to-cart-on-phones",
+      "lane": "drop-off",
+      "title": "Keep Add to Your Cart in view on phones",
+      "status": "open",
+      "why": "1 of 47 product page visits tapped Add to Your Cart.",
+      "problem": "Few product page visitors add a drink to the cart",
+      "cause": "The likely cause is that on phones the Add to Your Cart button sits below a tall can photo, the description and the pack choices, so many shoppers never reach it.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Orders completed at Shopify checkout each week",
+        "window_days": 14
+      },
+      "cta": "Pin Add to Cart on phones",
+      "change": "Show a bottom bar with the price and the button, so phone shoppers can add without scrolling",
+      "message": "Keep the \"Add to Your Cart\" button in view on phones on every SAVOR SUNRISE product page: add a bar fixed to the bottom of the screen with the price, the selected pack and the button, shown once the main button scrolls out of view. Last week only 1 of 47 product page visits tapped Add to Your Cart, and 36 of those 47 visits were on phones. This is step pin-add-to-cart-on-phones in .lovable/north-star/next-steps.json.",
+      "journey_step": "A product page",
+      "context": "Dec 10–17, 2026: 47 product page visits (36 on phones, 11 on computers); 1 tapped Add to Your Cart (a phone), 5 tapped a pack choice. Each page load counts as its own visit in this app's visit data, because store links reload the page. No visits looked automated. On phones the hero stacks the can photo (up to 520px tall) above the logo, name, description, pills, blurb, price, pack and quantity before the button. The same layout serves the drink pages and the merch pages."
+    },
+    {
+      "id": "show-prices-on-product-cards",
+      "lane": "drop-off",
+      "title": "Show prices on the Products page cards",
+      "status": "open",
+      "why": "29 of 117 Products page visits opened a product.",
+      "problem": "Few Products page visitors open a drink to buy it",
+      "cause": "Each drink card shows the flavor and Buy Now but no price, so shoppers must open every page to learn what it costs.",
+      "kind": "change",
+      "source": "code",
+      "target": {
+        "metric": "Orders completed at Shopify checkout each week",
+        "window_days": 14
+      },
+      "cta": "Show prices on drink cards",
+      "change": "Add each drink's store price under its name, so shoppers can compare before opening one",
+      "message": "Show each drink's price on its card on the Products page (Energy, Tea, Kava and the merch cards), using the live store price, such as the 4 pack price with a \"from\" label when packs differ. Last week 29 of 117 Products page visits opened a product, and the cards show no price. This is step show-prices-on-product-cards in .lovable/north-star/next-steps.json.",
+      "journey_step": "Products page",
+      "context": "Dec 10–17, 2026: 117 Products page visits (94 on phones); 29 tapped a product card (22 on phones). Tab taps on the page were frequent, so visitors browse the lines. No visits looked automated. Prices already load on each product page from the store's product data; the cards load none."
+    },
+    {
+      "id": "email-subscribers-new-drinks",
+      "lane": "reach",
+      "title": "Email your subscribers about the new drinks",
+      "status": "open",
+      "why": "5 of 446 visits came from the Gmail app.",
+      "problem": "Few of your email subscribers reach the store yet",
+      "cause": "The new Energy, Tea and Kava drinks reach shoppers only through the site itself and search.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "Orders completed at Shopify checkout each week",
+        "window_days": 14
+      },
+      "cta": "Email subscribers new drinks",
+      "change": "Send one email to the sign-up list linking to the Products page, so subscribers can order",
+      "message": "Help me send one email to my existing subscriber list announcing the SAVOR SUNRISE Energy, Tea and Kava drinks, linking to the Products page. Last week only 5 of 446 visits came from the Gmail app. Ask me which list to send to, whether to include an offer, and when to send it. This is step email-subscribers-new-drinks in .lovable/north-star/next-steps.json.",
+      "context": "Dec 10–17, 2026 visits by source: 227 from the site's own pages, 124 with no referrer, 59 from Google search, 5 from the Gmail app, 9 from the shop subdomain. No visits looked automated. The site collects emails through its popup and footer and already sends sign-ups to its email tool and CRM. No marketing documents are saved yet. Skill: marketing."
+    }
+  ]
+}
